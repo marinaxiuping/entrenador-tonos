@@ -1,7 +1,6 @@
 # Contexto del proyecto
 
-- Alcance y calendario iniciales: `docs/planificacion/alcance-tfm.md`. Setup, estructura y orden de scripts: `README.md`.
-- Memoria del TFM: `docs/memoria/` (`memoria.html` → `memoria.pdf`, figuras y capturas por script).
+- Setup, estructura y orden de scripts: `README.md`. Enunciados del máster en `sources/` (orientativos: solo cuenta la exposición oral del 2026-12-09).
 - `progress.md`: estado actual, cómo retomar y siguientes pasos.
 - `decisions.md`: decisiones técnicas con fecha y motivo.
 - `notebooks/01_tone_perfect_pipeline.ipynb`: explicación de cada paso y decisión de Tone Perfect. Si cambian los resultados, regenerarlo y revisar las cifras que cita el texto.

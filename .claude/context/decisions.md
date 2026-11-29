@@ -2,6 +2,7 @@
 
 | Fecha | Decisión | Motivo |
 |---|---|---|
+| 2026-11-15 | AISHELL-3 alineado con torchaudio MMS_FA (no MFA) y `fill_gaps`: cada sílaba se extiende hasta la siguiente salvo pausa | Los tramos CTC crudos (mediana 140 ms) perdían la cola de la rima; con `fill_gaps`, mediana 220 ms y 30 cortes al azar revisados a oído como buenos. Las etiquetas son tonos realizados (el 99,2 % de los 3+3 canónicos figura como 2+3), con un ruido estimado del 1-2 %. Licencia Apache 2.0 (OpenSLR SLR93) |
 | 2026-11-17 | Evaluar dejando fuera un hablante por fold (6 folds en Tone Perfect) | Medir el rendimiento con voces no vistas; con 6 hablantes, reportar también la dispersión entre hablantes |
 | 2026-11-17 | Praat como estimador de F0 | pYIN perdía el 10 % de T4 y recortaba su caída; Praat 0 % de fallos |
 | 2026-11-17 | Corrección de octava: rango por hablante (0,5·Q1–1,5·Q3) + `fix_octave_jumps` con referencia en el tramo más largo en registro, bordes de 3 frames y desplazamiento solo con huecos ≥ 9 st | `clean_f0` altera el 50,7 % de los T4; las versiones previas movían T3 enteros o tramos correctos. Cuesta ~0,2 puntos a la CNN; se acepta porque el contorno lo ve el usuario y lo usará WORLD |
@@ -53,3 +54,4 @@
 | 2026-11-22 | El juego pasa a ser «Las habitaciones»: dos puertas con un tono cada una, la abre el tono que oye el modelo de Practicar; tono de la trampa = pierdes 1 de 3 vidas; otro tono = repetir; sin rondas, hasta perder las vidas. Sustituye al de seguir la curva (las dos filas anteriores del juego quedan obsoletas) | Diseño de la usuaria. Además, el YIN del navegador detectaba voz solo en el 40 % de los fragmentos con volumen bajo (60 grabaciones de Tone Perfect, pico 0,03) y era una regla sin validar distinta del juez de la app |
 | 2026-11-22 | Juego: cualquier tono equivocado quita una vida, no solo el de la trampa (si no abre ninguna puerta, se sigue en la misma habitación) | Petición de la usuaria: todo error debe contar |
 | 2026-11-22 | Juego con estética de casa china tradicional: puertas lacadas con clavos y aldabas, cartel 匾额, farolillos (también como vidas), celosía, sello 对/错 y zoom al cruzar la puerta. Todo en CSS/SVG, sin imágenes externas | Petición de la usuaria; sin dependencias ni recursos nuevos |
+| 2026-11-29 | Retirar `docs/memoria/` y `docs/planificacion/` del repo | Solo se evalúa la exposición oral y no piden memoria ni documentos. Lo que citaban los notebooks del alineamiento de AISHELL-3 queda en la fila del 2026-11-15; la memoria sigue en el historial de git (commit `5396f52`) |

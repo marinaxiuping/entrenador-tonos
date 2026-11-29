@@ -2,7 +2,6 @@
 
 Trabajo de Fin de Máster (Máster en Data Science & IA, Evolve Academy). Una aplicación para practicar los cuatro tonos del mandarín y un estudio de cómo se evalúa a un juez automático de pronunciación.
 
-- **Memoria:** [docs/memoria/memoria.pdf](docs/memoria/memoria.pdf) (fuente en [docs/memoria/memoria.html](docs/memoria/memoria.html)).
 - **App desplegada:** Space de Hugging Face [Eskarcho/entrenador-tonos](https://huggingface.co/spaces/Eskarcho/entrenador-tonos).
 - **Notebooks:** [01, Tone Perfect](notebooks/01_tone_perfect_pipeline.ipynb) y [02, escalera de dominio](notebooks/02_escalera_dominio.ipynb), con cada paso y cada decisión.
 
@@ -26,8 +25,6 @@ notebooks/        explicación de cada paso (el 02 lo genera scripts/38)
 frontend/         React + Vite (la API sirve el build en /)
 models/           modelo de Practicar y paquete de la demo (versionados)
 tests/            pytest (sin modelos ni descargas)
-docs/memoria/     memoria (HTML → PDF), figuras y capturas
-docs/planificacion/  alcance inicial, decisión de corpus y plan de reclutamiento
 deploy/           Space de Hugging Face (SDK Gradio, ZeroGPU)
 sources/          fuentes del proyecto: licencias, corpus y referencias (con INDEX.md)
 .claude/context/  contexto de trabajo: estado, decisiones con fecha y motivo
@@ -61,7 +58,7 @@ Las fichas de licencia y cita están en [sources/](sources/INDEX.md). Tone Perfe
 
 ## Reproducir los experimentos
 
-Cada cifra de la memoria sale de un script; el anexo de la memoria dice cuál. En orden:
+Cada cifra sale de un script. En orden:
 
 ```powershell
 # Peldaño 0: Tone Perfect
@@ -113,15 +110,11 @@ uv run python scripts/05_exportar_silabas_toneperfect.py
 uv run python scripts/06_exportar_guia_tonos.py
 uv run python scripts/07_exportar_voces_referencia.py
 
-# Notebooks, figuras y memoria
+# Notebooks
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/01_tone_perfect_pipeline.ipynb
 uv run python scripts/38_generar_notebook_02.py
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/02_escalera_dominio.ipynb
-uv run python docs/memoria/figuras.py
-uv run --with playwright==1.48.0 python docs/memoria/capturas.py   # con la app arrancada
 ```
-
-La memoria se imprime a PDF con Edge: `msedge --headless=new --no-pdf-header-footer --print-to-pdf=docs/memoria/memoria.pdf docs/memoria/memoria.html` (con la ruta completa del HTML como `file:///…`).
 
 ## API
 
