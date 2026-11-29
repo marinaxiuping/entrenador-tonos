@@ -51,12 +51,14 @@ jobs:
         with:
           python-version: "3.11.9"
       # Los falsos positivos (revisiones de HuBERT en scripts/) se marcan en línea con el pragma de
-      # detect-secrets. El catálogo de datos y el registro de modelos se excluyen: son SHA-256.
+      # detect-secrets. El catálogo de datos y el registro de modelos se excluyen (son SHA-256), y
+      # también las figuras PNG en base64 de las salidas de los notebooks, no su código.
       - name: detect-secrets
         run: |  # pragma: allowlist secret (falso positivo: el nombre del fichero de referencia)
           pip install uv==0.12.10
           git ls-files -z | xargs -0 uvx --from detect-secrets==1.5.0 detect-secrets-hook \
-            --baseline .secrets.baseline --exclude-files '(data.catalog|models.registry.registry)\.json$'
+            --baseline .secrets.baseline --exclude-files '(data.catalog|models.registry.registry)\.json$' \
+            --exclude-lines '"image/png": "'
 
   frontend:
     runs-on: ubuntu-24.04
