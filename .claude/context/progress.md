@@ -7,7 +7,8 @@ El detalle de cada paso está en los notebooks (`01` Tone Perfect, `02` escalera
 - Experimentos cerrados: peldaño 0 (Tone Perfect), peldaño 1 (AISHELL-3, contexto, léxico, contrafactuales, 3 semillas) y peldaño 2 (OMPAL: jueces, profesores, AUC pareada, umbral, detector, cota del juez de Practicar). Scripts 01-49.
 - Tesis (en `decisions.md`, notebook 02 sección 9, Resultados): cómo se evalúa a un juez decide cuál parece mejor; solo los errores reales miden lo que la app necesita.
 - App: Practicar, Jugar, «¿Quién corrige?» (5 jueces, el detector entrenado con OMPAL incluido) y Resultados, con diseño «estudio oscuro». Local, imagen Docker y Space de Hugging Face con ZeroGPU (`Eskarcho/entrenador-tonos`), funcionando.
-- Calidad: 49 tests (cobertura 58 %), CI con quality gate en `.github/workflows/ci.yml` (ruff, cobertura ≥ 50 %, pip-audit, detect-secrets). Repo en GitHub al día con `origin/main` (último commit `e42c505`).
+- Calidad: 81 tests (cobertura 67 %), CI con quality gate (ruff, cobertura ≥ 50 %, pip-audit, detect-secrets, smoke test de entrenamiento). Commit `b98f494` (mejoras baratas) hecho por la usuaria, sin push; las mejoras caras, sin commit.
+- MLOps (2026-11-29): registro `models/registry/` (v1 baseline/champion, v2 challenger rechazada), catálogo de datos `data/catalog.json`, logs JSON + `tonos-monitor` (drift PSI), Kubernetes en `deploy/k8s/` verificado en minikube, release a PyPI en tags `v*`. Versión del paquete 0.2.0. Detalle en README («Ciclo del modelo», «Observabilidad», «Despliegue», «Publicación») y `decisions.md`.
 
 ## Sesión del 2026-11-29 (resumen)
 Revisados los enunciados del máster (`pdfs/`, copiados a `sources/` como .md): el proyecto cubre su contenido pero no los documentos `docs/entregas/`; la usuaria confirma que son orientativos, que solo cuenta la exposición y que el proyecto final es el 9 de diciembre. Rediseño visual «estudio oscuro» (`frontend/src/styles.css` reescrito; un color por tono con la clase `tone-N`: T1 azul, T2 lima, T3 ámbar, T4 rosa; títulos en negrita grandes, brillos, degradados y animaciones), revisado con capturas y subido al Space. Retirados `docs/memoria/` y `docs/planificacion/` (siguen en el commit `5396f52`); la decisión del alineamiento de AISHELL-3 pasó a `decisions.md` (fila del 2026-11-15). Revisión de organización del repo: bien; detalles menores abajo. Commits `01b9779` y `e42c505` hechos y subidos por la usuaria.
@@ -21,9 +22,9 @@ Revisados los enunciados del máster (`pdfs/`, copiados a `sources/` como .md): 
 ## Pendiente
 - **Siguiente sesión: preparar la presentación del TFM.** Antes de empezar, preguntar a la usuaria duración, formato (deck en claude.ai o .pptx), si hará demo en directo y ante quién. Ideas previstas en «Avisos» (última línea).
 - Sin probar: el diseño nuevo con micrófono real en el Space y en Safari/Firefox.
-- Detalles menores del repo, opcionales: `scripts/11_analizar_etiquetas_aishell3.py` no está en el README; `.gitignore` repite `data/aishell3_hablantes.txt` (ya cubierto por `/data/`). No renumerar los scripts (huecos 08, 13-14, 17-20 documentados).
-
-- Rúbrica de madurez MLOps (2026-11-29, `~/Downloads/rubrica-madurez.md`): 38/76 = 5,0 antes de las mejoras baratas (LICENSE, CONTRIBUTING, model card, entry point, gates de CI, tests de salud y latencia, HEALTHCHECK, documentación de API, artefactos y `data/`), aplicadas el mismo día y pendientes de commit. Faltan registro y promoción del modelo (challenger/champion), versionado de datos y observabilidad (0/6).
+- Detalle menor, opcional: `scripts/11_analizar_etiquetas_aishell3.py` no está en el README. No renumerar los scripts (huecos 08, 13-14, 17-20 documentados).
+- Rúbrica de madurez MLOps (`~/Downloads/rubrica-madurez.md`): 38/76 = 5,0 al empezar el 2026-11-29; con todas las mejoras quedan sin cumplir PyPI y Docker Hub (hay que publicar con las cuentas de la usuaria: README, «Publicación») y la reproducción completa de los scripts 01-49, no verificada.
+- Space sin actualizar con el código del registro y los logs (funciona con el anterior).
 
 ## Fuera de alcance
 Hispanohablantes (camino crítico original, no se pudo grabar), motor adaptativo (E), evaluación perceptiva de la voz corregida, consejo de Practicar sin probar con alumnos, ajuste fino de HuBERT y entrenar con errores fabricados midiendo en OMPAL.
@@ -33,7 +34,8 @@ Hispanohablantes (camino crítico original, no se pudo grabar), motor adaptativo
 copy .env.example .env   # si no existe
 cd frontend; npm ci; npm run build; cd ..
 uv run --env-file .env tonos-api --port 8000   # http://localhost:8000
-uv run pytest
+uv run pytest --cov
+uv run tonos-monitor --log-file <logs.jsonl>   # informe y drift
 ```
 Orden completo de los scripts en el README. Si cambian resultados: regenerar el notebook 02 (`38` + nbconvert), `36` (Resultados). Para `print` con hanzi en consola: `PYTHONIOENCODING=utf-8`.
 

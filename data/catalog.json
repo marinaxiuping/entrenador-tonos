@@ -1,0 +1,70 @@
+{
+  "datasets": {
+    "aishell3_hablantes": {
+      "path": "data/aishell3_hablantes.txt",
+      "sha256": "ea47a7f8d0469bc0a171917208f293dc9535064cead0d17644a0bae72fc2cdcc",
+      "bytes": 1152,
+      "description": "Hablantes elegidos de AISHELL-3 (scripts/09)"
+    },
+    "contornos_aishell3_praat": {
+      "path": "data/processed/contornos_aishell3_praat.npz",
+      "sha256": "1aa3f97cc28f18b7f8c23e11216d62a55aa7885bf2bd659b1fcc17e190ff5a0f",
+      "bytes": 99440101,
+      "description": "Contornos de F0 de AISHELL-3 (scripts/15)"
+    },
+    "contornos_ompal_praat": {
+      "path": "data/processed/contornos_ompal_praat.npz",
+      "sha256": "f6045f218a008380d066a2d43110073902aad4cd3455dfb43fa87cb81ae7aa48",
+      "bytes": 9853734,
+      "description": "Contornos de F0 de OMPAL (scripts/40)"
+    },
+    "contornos_toneperfect_praat": {
+      "path": "data/processed/contornos_toneperfect_praat.npz",
+      "sha256": "3b130efa0808f94ab220cf7a6834fc5c8ca9a2013e716768a4105b8e1df48432",
+      "bytes": 4869219,
+      "description": "Contornos de F0 de Tone Perfect; entrena el modelo de Practicar (scripts/03)"
+    },
+    "embeddings_ompal_hubert": {
+      "path": "data/processed/embeddings_ompal_hubert.npz",
+      "sha256": "60852e3c44ff6b02eeaae8f26a26e37b4d0b1315f044d1c4db699b5b9ece7667",
+      "bytes": 59188589,
+      "description": "Embeddings de HuBERT de OMPAL (scripts/45)"
+    },
+    "feats_toneperfect_praat": {
+      "path": "data/processed/feats_toneperfect_praat.parquet",
+      "sha256": "ef29777aac45832b691d8e2d0a748a9fb7a4873f37886675e401d45a09818b29",
+      "bytes": 2173883,
+      "description": "Rasgos de F0 de Tone Perfect para LightGBM (scripts/03)"
+    },
+    "ompal": {
+      "path": "data/raw/ompal/OMPAL-corpus-main.zip",
+      "sha256": "5c0a8a9c55c2672f76fd5bb65a33904efd76b279bb4eb319efc5d23f21e6c30b",
+      "bytes": 260042383,
+      "description": "OMPAL, zip del repositorio del corpus"
+    },
+    "silabas_aishell3_praat": {
+      "path": "data/processed/silabas_aishell3_praat.parquet",
+      "sha256": "c6100e124b75dfdb01dae71389d5dd905a405b4d9f704d3a2e1fecb974a51240",
+      "bytes": 9311926,
+      "description": "Sílabas alineadas de AISHELL-3 (scripts/15)"
+    },
+    "silabas_ompal": {
+      "path": "data/processed/silabas_ompal.parquet",
+      "sha256": "ae7f0e394b351ac0ff5f47e97452c03109a6a6ebc13a361ea92298735c92ce01",
+      "bytes": 532713,
+      "description": "Sílabas alineadas de OMPAL (scripts/40)"
+    },
+    "tone_perfect_mp3": {
+      "path": "data/raw/tone_perfect_all_mp3.zip",
+      "sha256": "e2ced57c6bb5f48342dc7c72ff8b06d94dbe785895435ab8b3d7c2fb3e69843f",
+      "bytes": 284071402,
+      "description": "Tone Perfect (MSU), audio; descarga manual"
+    },
+    "tone_perfect_xml": {
+      "path": "data/raw/tone_perfect_all_xml.zip",
+      "sha256": "7c5a47920d537a70e869bbad9694f71a1155c59cebed4d8dcd8d41309a1e44d4",
+      "bytes": 9386069,
+      "description": "Tone Perfect (MSU), metadatos; descarga manual"
+    }
+  }
+}

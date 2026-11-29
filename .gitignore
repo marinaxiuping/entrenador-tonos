@@ -3,7 +3,14 @@ __pycache__/
 *.pyc
 /data/*
 !/data/README.md
-/outputs/
+!/data/catalog.json
+# De outputs/ se versionan los informes y las figuras; no las predicciones, los arrays ni los logs
+# (estos incluyen rutas locales).
+/outputs/**
+!/outputs/**/
+!/outputs/**/*.json
+!/outputs/**/*.png
+/logs/
 mlruns/
 wandb/
 .ipynb_checkpoints/

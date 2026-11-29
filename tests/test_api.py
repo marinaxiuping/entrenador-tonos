@@ -1,6 +1,7 @@
 """Capa HTTP de la API con dobles del clasificador y del laboratorio: sin cargar modelos ni HuBERT."""
 
 import io
+import logging
 
 import numpy as np
 import pytest
@@ -101,6 +102,18 @@ class TestAnalyze:
 
         assert response.status_code == 200
         assert response.json()["correct"] is True
+
+    def test_logs_each_prediction_without_audio(self, client, caplog):
+        with caplog.at_level(logging.INFO, logger="tonos.api"):
+            client.post("/api/analyze", files=wav_upload(), data=profile_form(target_tone="2"))
+
+        record = next(r for r in caplog.records if r.getMessage() == "prediccion")
+        assert record.fields["tone"] == 2
+        assert record.fields["confidence"] == 0.25
+        assert record.fields["correct"] is True
+        assert record.fields["latency_ms"] >= 0
+        assert set(record.fields) == {"endpoint", "model_version", "latency_ms", "tone", "confidence",
+                                      "target_tone", "correct"}
 
     def test_unknown_target_tone_is_422(self, client):
         assert client.post("/api/analyze", files=wav_upload(), data=profile_form(target_tone="5")).status_code == 422

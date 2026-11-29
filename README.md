@@ -21,17 +21,17 @@ Cómo se evalúa a un juez de tonos decide qué juez parece el mejor. Con nativo
 
 ```
 src/tonos/        paquete: F0, modelos, evaluación, inferencia, demo y API
-scripts/          experimentos numerados (01-49): cada uno lee datos y escribe en outputs/
+scripts/          experimentos numerados (01-52): cada uno lee datos y escribe en outputs/
 notebooks/        explicación de cada paso (el 02 lo genera scripts/38)
 frontend/         React + Vite (la API sirve el build en /)
-models/           modelo de Practicar y paquete de la demo (versionados)
-tests/            pytest (sin descargas; solo el test de latencia carga el modelo de models/)
-deploy/           Space de Hugging Face (SDK Gradio, ZeroGPU)
+models/           registro del modelo de Practicar (registry/) y paquete de la demo (versionados)
+tests/            pytest (sin descargas; el test de latencia carga el champion del registro)
+deploy/           Space de Hugging Face (SDK Gradio, ZeroGPU) y manifiestos de Kubernetes (k8s/)
 sources/          fuentes del proyecto: licencias, corpus y referencias (con INDEX.md)
 .claude/context/  contexto de trabajo: estado, decisiones con fecha y motivo
 ```
 
-`data/` y `outputs/` no se versionan: los genera cada script ([data/README.md](data/README.md)).
+Los datos no se versionan: de `data/` solo entran el README y el catálogo de hashes ([data/README.md](data/README.md)). De `outputs/` se versionan los informes (`.json`) y las figuras (`.png`) de cada experimento, pero no las predicciones, los arrays ni los logs.
 
 ## Instalación
 
@@ -40,7 +40,7 @@ Requiere [uv](https://docs.astral.sh/uv/) y, para el frontend, Node 24.
 ```powershell
 uv sync                     # versiones exactas de uv.lock (torch con CUDA)
 copy .env.example .env      # configuración de la API (ver comentarios del fichero)
-uv run pytest               # 49 tests; --cov añade la cobertura con el umbral de pyproject.toml
+uv run pytest               # 81 tests; --cov añade la cobertura con el umbral de pyproject.toml
 uv run ruff check .         # lint
 cd frontend; npm ci; npm run build; cd ..
 uv run --env-file .env tonos-api --port 8000   # http://localhost:8000
@@ -72,7 +72,7 @@ uv run python scripts/22_calibrar_toneperfect.py --method praat --set base
 uv run python scripts/23_cnn_toneperfect.py --method praat
 uv run python scripts/04_embeddings_toneperfect.py
 uv run python scripts/24_lineal_embeddings_toneperfect.py
-uv run python scripts/25_entrenar_cnn_final.py --method praat        # modelo de Practicar
+uv run python scripts/25_entrenar_cnn_final.py --method praat        # modelo de Practicar (v1 del registro)
 uv run python scripts/26_evaluar_voz_corregida.py --per-cell 25
 uv run python scripts/27_contorno_objetivo_personalizado.py
 uv run python scripts/28_evaluar_calibracion.py
@@ -112,6 +112,11 @@ uv run python scripts/05_exportar_silabas_toneperfect.py
 uv run python scripts/06_exportar_guia_tonos.py
 uv run python scripts/07_exportar_voces_referencia.py
 
+# Ciclo del modelo: catálogo de datos, registro y promoción (sección «Ciclo del modelo»)
+uv run python scripts/50_catalogar_datos.py
+uv run python scripts/51_registrar_modelo.py entrenar --seed <n> --description "..."
+uv run python scripts/52_promover_modelo.py
+
 # Notebooks
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/01_tone_perfect_pipeline.ipynb
 uv run python scripts/38_generar_notebook_02.py
@@ -138,9 +143,38 @@ Errores: 400 (formato de audio no soportado o demasiados ficheros), 413 (audio d
 
 | Artefacto | Dónde | Qué contiene |
 |---|---|---|
-| Modelo de Practicar | `models/cnn_toneperfect_praat.pt` (versionado) | Pesos, temperatura, contornos objetivo y metadatos de entrenamiento ([model card](models/MODEL_CARD.md)) |
+| Modelo de Practicar | `models/registry/v<N>/model.pt` (versionado) | Pesos, temperatura, contornos objetivo y metadatos de entrenamiento ([model card](models/MODEL_CARD.md)) |
+| Registro | `models/registry/registry.json` (versionado) | Por versión: hash, datos de entrenamiento, métricas, firma y baseline de monitorización. También los alias y el historial de promociones |
+| Catálogo de datos | `data/catalog.json` (versionado) | SHA-256 y tamaño de los corpus y de los datos procesados |
 | Paquete de la demo | `models/laboratorio/` (versionado) | Jueces de «¿Quién corrige?», revisión de HuBERT, detector de OMPAL y audios de las frases |
-| Resultados de cada experimento | `outputs/<experimento>/` (no versionado) | `metrics.json`, predicciones out-of-fold (`.parquet`), figuras (`.png`) y el log de la ejecución (`.log`) |
+| Resultados de cada experimento | `outputs/<experimento>/` | `metrics.json` y figuras (`.png`), versionados; predicciones out-of-fold (`.parquet`) y logs (`.log`), no |
+| Informe de cada versión entrenada | `outputs/registro/v<N>/` (versionado) | `metrics.json` de la validación por hablante y matriz de confusión |
+| Logs de inferencia | `TONOS_LOG_FILE` (JSONL, no versionado) | Un evento por predicción; los lee `tonos-monitor` |
+| Informe de monitorización | `TONOS_MONITOR_REPORT` (JSON) | Volumen, distribuciones, latencia y drift frente al baseline |
+
+## Ciclo del modelo
+
+**Datos versionados.** `scripts/50_catalogar_datos.py` escribe en `data/catalog.json` el SHA-256 de los corpus descargados y de los datos procesados. Con `--check` comprueba que los ficheros locales siguen coincidiendo. Cada versión del modelo guarda el hash de su conjunto de entrenamiento, y el registro se niega a añadir una versión entrenada con datos que no estén en el catálogo. `tests/test_data.py` comprueba el esquema, la forma y los rangos del conjunto de entrenamiento (`tonos.data_checks`) y la integridad del catálogo y del registro.
+
+**Registro.** `models/registry/` guarda cada versión en `v<N>/model.pt` y la describe en `registry.json`. La firma es la entrada `(N, 2, 64)` `float32` (contorno en semitonos y su derivada) y la salida `(N, 4)` con las probabilidades calibradas de los tonos 1-4. La API la comprueba al cargar el modelo, junto con el hash del fichero. Hay tres alias:
+
+| Alias | Versión | Significado |
+|---|---|---|
+| `baseline` | 1 | La primera versión: el modelo que servía la app antes del registro |
+| `champion` | 1 | La que sirve la API (`TONOS_MODEL_ALIAS`) |
+| `challenger` | 2 | La última candidata registrada: la misma receta con otra semilla |
+
+**Promoción (automática con criterio fijo).** `scripts/52_promover_modelo.py` compara la challenger con la champion y mueve `champion` solo si la accuracy con hablante no visto mejora al menos 0,002 y la del peor hablante no empeora. La mejora mínima es del orden de la variación entre ejecuciones: la misma receta con semilla 0 da 0,9867 en una nueva ejecución, frente al 0,9877 registrado. La decisión queda en el historial de `registry.json`. La API carga la champion al arrancar, así que una promoción se aplica reiniciándola (`kubectl rollout restart deployment/tonos-api -n tonos`). La primera promoción, el 2026-11-29, rechazó la v2: 0,9854 frente a 0,9877.
+
+**Reentrenamiento.** Se reentrena cuando el monitor alerta de drift de confianza en dos informes seguidos o cuando hay grabaciones nuevas etiquetadas. Para el modelo de la app, la mejor fuente son los errores de alumnos de OMPAL, que en el detector subieron la detección del 53 % al 68 %. El proceso es catalogar los datos (`50`), entrenar y registrar la candidata (`51 entrenar`), que valida los datos y deja el informe en `outputs/registro/`, y promoverla (`52`). El smoke test del CI (`tests/test_training.py`) recorre esa receta con datos sintéticos y una época en cada push.
+
+## Observabilidad
+
+La API escribe logs JSON, una línea por evento, en stdout y, si se define `TONOS_LOG_FILE`, también en un fichero JSONL. Cada línea lleva `ts`, `level`, `logger` y `message`, más los campos del evento: `modelo_cargado`, `prediccion` y `sin_voz`. El evento `prediccion` incluye `endpoint`, `model_version`, `latency_ms`, `tone`, `confidence`, `target_tone` y `correct`. No guarda ni el audio ni la IP del cliente.
+
+`tonos-monitor` lee ese fichero y calcula el volumen por día, la distribución de tonos predichos, el histograma de confianza, la latencia p50/p95 y la tasa de aciertos del tono pedido. Con al menos 100 predicciones mide el drift con el PSI frente al baseline de la champion, que son sus predicciones out-of-fold de Tone Perfect, calibradas. Si algún PSI supera 0,25, registra un `alerta_drift` y sale con código 1. La señal útil es la confianza, porque el fallo conocido del modelo es el audio fuera de dominio. La distribución de tonos depende también de lo que elige practicar cada usuario. El umbral y el volumen mínimo están probados en `tests/test_monitoring.py`.
+
+## Despliegue
 | Resultados que muestra la app | `frontend/src/data/resultados.json` (versionado) | Las cifras del trabajo, exportadas por `scripts/36` desde `outputs/` |
 
 ## Despliegue
@@ -164,6 +198,34 @@ uv run hf upload <usuario>/<space> deploy/hf_space/build . --repo-type space
 
 Para verificarlo, el Space tiene que estar en `RUNNING` y `https://<usuario>-<space>.hf.space/api/health` tiene que devolver `{"status":"ok"}`.
 
+**Kubernetes.** `deploy/k8s/` define, con kustomize, el namespace `tonos` y cuatro recursos:
+- un Deployment de la API con probes de arranque, disponibilidad y vida sobre `/api/health`;
+- un Service en el puerto 80;
+- un PersistentVolumeClaim para los logs de inferencia;
+- un CronJob que ejecuta `tonos-monitor` cada hora.
+
+En un clúster local (minikube) se aplica así:
+
+```powershell
+docker build -t tonos-app:0.2.0 .
+minikube image load tonos-app:0.2.0
+kubectl apply -k deploy/k8s
+kubectl rollout status deployment/tonos-api -n tonos
+kubectl port-forward -n tonos service/tonos-api 8080:80   # http://localhost:8080
+```
+
+Para verificarlo:
+- `kubectl get pods -n tonos` tiene que mostrar el pod `1/1 Running`.
+- `curl http://localhost:8080/api/health` tiene que devolver `{"status":"ok"}`.
+- `kubectl create job -n tonos --from=cronjob/tonos-monitor monitor-manual` lanza el monitor sin esperar a la hora en punto. Su salida se lee con `kubectl logs -n tonos job/monitor-manual`.
+
+La ejecución verificada está en [deploy/k8s/VERIFICACION.md](deploy/k8s/VERIFICACION.md).
+
+## Publicación
+
+- **PyPI.** Al subir un tag `v<versión>` que coincida con `pyproject.toml`, `.github/workflows/release.yml` construye el wheel y lo publica con trusted publishing. Requiere configurar antes el proyecto en PyPI con este repositorio, el workflow `release.yml` y el entorno `pypi`. El paquete trae la API, la receta de entrenamiento y el monitor (`tonos-api`, `tonos-monitor`), pero no los modelos.
+- **Docker Hub.** La imagen se publica a mano, porque necesita las grabaciones de Tone Perfect, que no están en el repositorio: `docker login`, `docker tag tonos-app:0.2.0 <usuario>/tonos-app:0.2.0` y `docker push <usuario>/tonos-app:0.2.0`. La imagen incluye Tone Perfect, así que su publicación tiene que respetar la licencia CC BY-NC 4.0, con atribución y sin uso comercial.
+
 ## Código
 
 Módulos de `src/tonos/`, de los datos a la app:
@@ -182,6 +244,10 @@ Módulos de `src/tonos/`, de los datos a la app:
 | `resynthesis.py` | Resíntesis con WORLD cambiando solo el F0 |
 | `inference.py`, `reference_audio.py` | Tono de una grabación nueva, perfil de voz y voz nativa |
 | `lab.py` | La demo «¿Quién corrige?»: cambio de tono y juicio de los cinco jueces |
+| `training.py` | Receta del modelo de Practicar: validación por hablante, calibración y artefacto |
+| `data_version.py`, `data_checks.py` | Catálogo de hashes de los datos y validación del conjunto de entrenamiento |
+| `registry.py` | Registro de versiones, alias, firma y promoción challenger frente a champion |
+| `logging_config.py`, `monitoring.py` | Logs JSON y monitor de la inferencia (métricas derivadas y drift) |
 | `rate_limit.py`, `api.py` | Límite de peticiones y API FastAPI, capa fina sobre lo anterior |
 
-Los tests (`tests/`) cubren el F0, AISHELL-3, la resíntesis, la evaluación, el detector y la capa HTTP de la API con dobles de los modelos, además de la latencia de `/api/analyze` con el modelo real. `.github/workflows/ci.yml` es el quality gate de cada push y pull request. En Linux con torch de CPU pasa ruff, los tests con un umbral de cobertura, `pip-audit` sobre `uv.lock` y `detect-secrets`, y compila el frontend. Cualquier paso en rojo deja el run en rojo. El flujo de ramas está en [CONTRIBUTING.md](CONTRIBUTING.md).
+Los tests (`tests/`) cubren el F0, AISHELL-3, la resíntesis, la evaluación, el detector y la capa HTTP de la API con dobles de los modelos, además de la latencia de `/api/analyze` con el modelo real, el registro y la promoción, el monitor, los datos y un smoke test del entrenamiento. `.github/workflows/ci.yml` es el quality gate de cada push y pull request. En Linux con torch de CPU pasa ruff, los tests con un umbral de cobertura, `pip-audit` sobre `uv.lock` y `detect-secrets`, y compila el frontend. Cualquier paso en rojo deja el run en rojo. El flujo de ramas está en [CONTRIBUTING.md](CONTRIBUTING.md).

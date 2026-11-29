@@ -1,0 +1,34 @@
+{
+  "n_resintesis": 2400,
+  "fallos_sin_voz": 0,
+  "accuracy_originales": 0.97,
+  "accuracy_control_mismo_tono": 0.9916666666666667,
+  "accuracy_tono_cambiado": 0.9983333333333333,
+  "accuracy_tono_cambiado_por_objetivo": {
+    "1": 0.9956,
+    "2": 1.0,
+    "3": 0.9978,
+    "4": 1.0
+  },
+  "accuracy_tono_cambiado_por_hablante": {
+    "FV1": 1.0,
+    "FV2": 0.9933,
+    "FV3": 0.9967,
+    "MV1": 1.0,
+    "MV2": 1.0,
+    "MV3": 1.0
+  },
+  "error_f0_st_mediana": 0.2094654472567798,
+  "error_f0_st_mediana_por_desplazamiento": {
+    "(0.0, 3.0]": 0.187,
+    "(3.0, 6.0]": 0.187,
+    "(6.0, 9.0]": 0.262,
+    "(9.0, inf]": 0.429
+  },
+  "accuracy_por_desplazamiento": {
+    "(0.0, 3.0]": 1.0,
+    "(3.0, 6.0]": 1.0,
+    "(6.0, 9.0]": 0.9949,
+    "(9.0, inf]": 1.0
+  }
+}

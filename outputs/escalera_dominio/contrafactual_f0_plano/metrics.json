@@ -1,0 +1,53 @@
+{
+  "n_frases": 2400,
+  "n_silabas": 25825,
+  "capa_por_fold": {
+    "0": 10,
+    "1": 10,
+    "2": 10,
+    "3": 10,
+    "4": 10
+  },
+  "accuracy_por_condicion": {
+    "original": 0.9638,
+    "resintesis": 0.9529,
+    "f0_plano": 0.6932,
+    "lexico_sin_audio": 0.9324
+  },
+  "accuracy_por_tono": {
+    "1": {
+      "original": 0.9632,
+      "resintesis": 0.9554,
+      "f0_plano": 0.8801,
+      "lexico_sin_audio": 0.9762
+    },
+    "2": {
+      "original": 0.9573,
+      "resintesis": 0.9404,
+      "f0_plano": 0.6796,
+      "lexico_sin_audio": 0.8407
+    },
+    "3": {
+      "original": 0.9507,
+      "resintesis": 0.9341,
+      "f0_plano": 0.4372,
+      "lexico_sin_audio": 0.9507
+    },
+    "4": {
+      "original": 0.9747,
+      "resintesis": 0.9688,
+      "f0_plano": 0.7028,
+      "lexico_sin_audio": 0.9621
+    }
+  },
+  "coincidencia_con_lexico": {
+    "original": 0.9138,
+    "resintesis": 0.9054,
+    "f0_plano": 0.6712
+  },
+  "dispersion_f0_st_mediana": {
+    "original": 2.959,
+    "resintesis": 2.63,
+    "f0_plano": 0.122
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "ma": {
+    "grabaciones": 4,
+    "desviacion_abs_media_st": 0.766,
+    "desviacion_abs_max_st": 1.976,
+    "accuracy_media": 0.984,
+    "accuracy_minima": 0.9735,
+    "desviacion_st": {
+      "FV1": 0.205,
+      "FV2": -0.944,
+      "FV3": -0.094,
+      "MV1": -0.673,
+      "MV2": -0.706,
+      "MV3": -1.976
+    },
+    "accuracy": {
+      "FV1": 0.9938,
+      "FV2": 0.9908,
+      "FV3": 0.9969,
+      "MV1": 0.9735,
+      "MV2": 0.9735,
+      "MV3": 0.9754
+    }
+  },
+  "ma+yi": {
+    "grabaciones": 8,
+    "desviacion_abs_media_st": 0.765,
+    "desviacion_abs_max_st": 1.68,
+    "accuracy_media": 0.9768,
+    "accuracy_minima": 0.9273,
+    "desviacion_st": {
+      "FV1": 0.847,
+      "FV2": -0.479,
+      "FV3": 0.278,
+      "MV1": 0.869,
+      "MV2": -0.436,
+      "MV3": -1.68
+    },
+    "accuracy": {
+      "FV1": 0.9797,
+      "FV2": 0.992,
+      "FV3": 0.9988,
+      "MV1": 0.9273,
+      "MV2": 0.9803,
+      "MV3": 0.9828
+    }
+  },
+  "ma+yi+wu": {
+    "grabaciones": 12,
+    "desviacion_abs_media_st": 0.673,
+    "desviacion_abs_max_st": 1.338,
+    "accuracy_media": 0.9721,
+    "accuracy_minima": 0.8855,
+    "desviacion_st": {
+      "FV1": 0.994,
+      "FV2": -0.193,
+      "FV3": 0.37,
+      "MV1": 1.338,
+      "MV2": -0.071,
+      "MV3": -1.071
+    },
+    "accuracy": {
+      "FV1": 0.9772,
+      "FV2": 0.9926,
+      "FV3": 0.9988,
+      "MV1": 0.8855,
+      "MV2": 0.9858,
+      "MV3": 0.9926
+    }
+  },
+  "ma+yi+wu+li": {
+    "grabaciones": 16,
+    "desviacion_abs_media_st": 0.673,
+    "desviacion_abs_max_st": 1.338,
+    "accuracy_media": 0.971,
+    "accuracy_minima": 0.8855,
+    "desviacion_st": {
+      "FV1": 1.053,
+      "FV2": -0.028,
+      "FV3": 0.208,
+      "MV1": 1.338,
+      "MV2": -0.324,
+      "MV3": -1.088
+    },
+    "accuracy": {
+      "FV1": 0.9748,
+      "FV2": 0.992,
+      "FV3": 0.9988,
+      "MV1": 0.8855,
+      "MV2": 0.9821,
+      "MV3": 0.9926
+    }
+  }
+}

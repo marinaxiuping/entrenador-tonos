@@ -21,7 +21,7 @@ from tonos.inference import ToneClassifier
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--root", default="data/raw/toneperfect")
-ap.add_argument("--model", default="models/cnn_toneperfect_praat.pt")
+ap.add_argument("--model", default="models/registry/v1/model.pt")
 ap.add_argument("--calibration-syllable", default="ma", help="la misma que calibra al usuario en la app")
 ap.add_argument("--out", default="frontend/src/data/reference_voices.json")
 args = ap.parse_args()

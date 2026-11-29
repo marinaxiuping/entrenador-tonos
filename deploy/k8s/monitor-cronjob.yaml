@@ -1,0 +1,42 @@
+# Cada hora: métricas de los logs de inferencia y drift frente al baseline del champion.
+# tonos-monitor sale con código 1 si hay alerta, así que el Job queda como fallido y se ve en
+# kubectl get jobs; el informe queda en el volumen de logs.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: tonos-monitor
+spec:
+  schedule: "0 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsUser: 1000
+            fsGroup: 1000
+          containers:
+            - name: monitor
+              image: tonos-app
+              imagePullPolicy: IfNotPresent
+              command: ["tonos-monitor"]
+              env:
+                - name: TONOS_LOG_FILE
+                  value: /var/log/tonos/inferencia.jsonl
+                - name: TONOS_MONITOR_REPORT
+                  value: /var/log/tonos/informes/ultimo.json
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+              volumeMounts:
+                - name: logs
+                  mountPath: /var/log/tonos
+          volumes:
+            - name: logs
+              persistentVolumeClaim:
+                claimName: tonos-logs

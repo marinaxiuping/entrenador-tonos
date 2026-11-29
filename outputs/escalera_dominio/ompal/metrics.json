@@ -1,0 +1,67 @@
+{
+  "n": {
+    "silabas_alumnos": 17001,
+    "errores_mayoria": 2389,
+    "errores_unanimes": 756,
+    "hablantes": 46,
+    "silabas_nativos": 713,
+    "fuera_t3_ante_t3": 526,
+    "fuera_sin_f0": 686
+  },
+  "jueces": {
+    "cnn_silaba": {
+      "detecta": 0.8895,
+      "detecta_ic95": [
+        0.8767,
+        0.902
+      ],
+      "falsa_alarma": 0.4165,
+      "falsa_alarma_ic95": [
+        0.3724,
+        0.4644
+      ],
+      "detecta_unanimes": 0.9087,
+      "falsa_alarma_unanimes": 0.3693,
+      "auc": 0.8312,
+      "falsa_alarma_nativos": 0.3829
+    },
+    "frase": {
+      "detecta": 0.8891,
+      "detecta_ic95": [
+        0.8725,
+        0.9045
+      ],
+      "falsa_alarma": 0.405,
+      "falsa_alarma_ic95": [
+        0.3635,
+        0.4502
+      ],
+      "detecta_unanimes": 0.922,
+      "falsa_alarma_unanimes": 0.355,
+      "auc": 0.8304,
+      "falsa_alarma_nativos": 0.3254
+    },
+    "hubert": {
+      "detecta": 0.8535,
+      "detecta_ic95": [
+        0.8348,
+        0.8695
+      ],
+      "falsa_alarma": 0.2501,
+      "falsa_alarma_ic95": [
+        0.2148,
+        0.2873
+      ],
+      "detecta_unanimes": 0.914,
+      "falsa_alarma_unanimes": 0.1947,
+      "auc": 0.859,
+      "falsa_alarma_nativos": 0.0968
+    },
+    "lexico_sin_audio": {
+      "detecta": 0.0,
+      "falsa_alarma": 0.0,
+      "auc": 0.5,
+      "nota": "predice siempre el tono esperado"
+    }
+  }
+}

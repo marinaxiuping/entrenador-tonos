@@ -23,7 +23,7 @@ WORKDIR /build
 #    sirve sin GPU).
 #  - setuptools < 81: el código fuente de pyworld 0.3.5 importa pkg_resources al cargarse
 #    (los wheels de Windows no), y setuptools lo quitó en la 81.
-COPY pyproject.toml uv.lock README.md ./
+COPY pyproject.toml uv.lock README.md LICENSE ./
 RUN uv venv /opt/venv \
  && uv export --frozen --no-dev --no-hashes --no-emit-project --no-header --no-annotate \
       | grep -vE '^(torch|torchaudio|setuptools)==|^(triton|nvidia-)' > requirements-cpu.txt \

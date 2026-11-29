@@ -1,0 +1,25 @@
+{
+  "n": {
+    "frases": 24,
+    "silabas": 190,
+    "juicios": 760
+  },
+  "jueces": {
+    "cnn_silaba": {
+      "falsa_alarma": 0.2421,
+      "detecta": 0.8842
+    },
+    "frase": {
+      "falsa_alarma": 0.1684,
+      "detecta": 0.8509
+    },
+    "hubert": {
+      "falsa_alarma": 0.0368,
+      "detecta": 0.5158
+    },
+    "detector": {
+      "falsa_alarma": 0.0105,
+      "detecta": 0.3035
+    }
+  }
+}

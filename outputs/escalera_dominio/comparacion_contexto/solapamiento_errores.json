@@ -1,0 +1,6 @@
+{
+  "errores_frase": 31559,
+  "errores_hubert": 6518,
+  "errores_comunes": 3990,
+  "accuracy_oraculo": 0.9789
+}

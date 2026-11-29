@@ -1,0 +1,11 @@
+{
+  "temperature": 1.175971943543206,
+  "tones": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "feature_set": "lineal",
+  "method": "chinese-hubert-base"
+}

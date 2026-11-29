@@ -1,7 +1,7 @@
 """Escalera de cambio de dominio, peldaño 1: de Tone Perfect (sílabas aisladas) a AISHELL-3 (habla continua).
 
 Misma CNN y mismas sílabas de AISHELL-3 (tonos 1-4) en tres condiciones:
-  - cero disparos: el modelo de la app (models/cnn_toneperfect_praat.pt), sin tocar.
+  - cero disparos: el modelo de la app (models/registry/v1/model.pt), sin tocar.
   - en dominio, tamaño de Tone Perfect: CNN entrenada con AISHELL-3 pero con tantas
     sílabas como Tone Perfect. Es el control que separa el efecto del dominio del efecto
     de tener 14 veces más datos.
@@ -35,7 +35,7 @@ from tonos.evaluation import accuracy_breakdown, continuous_speech_factors, doma
 from tonos.inference import ToneClassifier
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--model", default="models/cnn_toneperfect_praat.pt")
+ap.add_argument("--model", default="models/registry/v1/model.pt")
 ap.add_argument("--syllables", default="data/processed/silabas_aishell3_praat.parquet")
 ap.add_argument("--contours", default="data/processed/contornos_aishell3_praat.npz")
 ap.add_argument("--tp-metrics", default="outputs/cnn_toneperfect/praat/metrics.json",

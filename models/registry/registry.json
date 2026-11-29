@@ -1,0 +1,218 @@
+{
+  "model": "cnn-practicar",
+  "aliases": {
+    "baseline": 1,
+    "champion": 1,
+    "challenger": 2
+  },
+  "versions": [
+    {
+      "version": 1,
+      "file": "v1/model.pt",
+      "sha256": "492279283843c2fa73b86dca5fc6c9525f3dc0c8fe86d21b7a6ba4aab334d4ca",
+      "registered_on": "2026-11-29",
+      "description": "CNN sobre el contorno de F0 (Praat) entrenada el 2026-11-17 con scripts/25; el modelo que la app servía antes del registro",
+      "data": {
+        "catalog": "contornos_toneperfect_praat",
+        "sha256": "3b130efa0808f94ab220cf7a6834fc5c8ca9a2013e716768a4105b8e1df48432"
+      },
+      "training": {
+        "epochs": 40,
+        "batch_size": 128,
+        "learning_rate": 0.003,
+        "weight_decay": 0.001,
+        "seed": 0,
+        "n_samples": 9839,
+        "speakers": [
+          "FV1",
+          "FV2",
+          "FV3",
+          "MV1",
+          "MV2",
+          "MV3"
+        ]
+      },
+      "metrics": {
+        "accuracy_hablante_no_visto": 0.9877,
+        "accuracy_peor_hablante": 0.9628,
+        "accuracy_por_hablante": {
+          "FV1": 0.9957,
+          "FV2": 0.9909,
+          "FV3": 0.9969,
+          "MV1": 0.9628,
+          "MV2": 0.986,
+          "MV3": 0.9939
+        },
+        "ece_calibrado": 0.0012,
+        "temperatura": 1.2826
+      },
+      "signature": {
+        "entrada": {
+          "nombre": "contorno",
+          "dtype": "float32",
+          "forma": [
+            null,
+            2,
+            64
+          ],
+          "descripcion": "F0 en semitonos respecto a la media del hablante y su derivada"
+        },
+        "salida": {
+          "nombre": "probabilidades",
+          "dtype": "float32",
+          "forma": [
+            null,
+            4
+          ],
+          "clases": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "descripcion": "calibradas con temperature scaling"
+        }
+      },
+      "monitoring_baseline": {
+        "confidence_bins": [
+          0.25,
+          0.5,
+          0.7,
+          0.9,
+          0.99,
+          1.0
+        ],
+        "confidence_histogram": [
+          0.000508,
+          0.010672,
+          0.023986,
+          0.102551,
+          0.862283
+        ],
+        "tone_classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "tone_distribution": [
+          0.25094,
+          0.248907,
+          0.250838,
+          0.249314
+        ],
+        "mean_confidence": 0.9873
+      }
+    },
+    {
+      "version": 2,
+      "file": "v2/model.pt",
+      "sha256": "12794fe71a6593aa2e12be5d6287e5c19487dffedb55a5073668f9a97c7b0233",
+      "registered_on": "2026-11-29",
+      "description": "Reentrenamiento con la receta de la v1 y otra semilla (1): candidata para probar la promoción",
+      "data": {
+        "catalog": "contornos_toneperfect_praat",
+        "sha256": "3b130efa0808f94ab220cf7a6834fc5c8ca9a2013e716768a4105b8e1df48432"
+      },
+      "training": {
+        "epochs": 40,
+        "batch_size": 128,
+        "learning_rate": 0.003,
+        "weight_decay": 0.001,
+        "seed": 1,
+        "n_samples": 9839,
+        "speakers": [
+          "FV1",
+          "FV2",
+          "FV3",
+          "MV1",
+          "MV2",
+          "MV3"
+        ]
+      },
+      "metrics": {
+        "accuracy_hablante_no_visto": 0.9854,
+        "accuracy_peor_hablante": 0.953,
+        "accuracy_por_hablante": {
+          "FV1": 0.9927,
+          "FV2": 0.9902,
+          "FV3": 0.9988,
+          "MV1": 0.953,
+          "MV2": 0.9848,
+          "MV3": 0.9927
+        },
+        "ece_calibrado": 0.0015,
+        "temperatura": 1.2481
+      },
+      "signature": {
+        "entrada": {
+          "nombre": "contorno",
+          "dtype": "float32",
+          "forma": [
+            null,
+            2,
+            64
+          ],
+          "descripcion": "F0 en semitonos respecto a la media del hablante y su derivada"
+        },
+        "salida": {
+          "nombre": "probabilidades",
+          "dtype": "float32",
+          "forma": [
+            null,
+            4
+          ],
+          "clases": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "descripcion": "calibradas con temperature scaling"
+        }
+      },
+      "monitoring_baseline": {
+        "confidence_bins": [
+          0.25,
+          0.5,
+          0.7,
+          0.9,
+          0.99,
+          1.0
+        ],
+        "confidence_histogram": [
+          0.001321,
+          0.014737,
+          0.027239,
+          0.107735,
+          0.848968
+        ],
+        "tone_classes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "tone_distribution": [
+          0.251753,
+          0.248704,
+          0.248704,
+          0.250838
+        ],
+        "mean_confidence": 0.9842
+      }
+    }
+  ],
+  "promotions": [
+    {
+      "decided_on": "2026-11-29",
+      "champion": 1,
+      "challenger": 2,
+      "metric": "accuracy_hablante_no_visto",
+      "champion_value": 0.9877,
+      "challenger_value": 0.9854,
+      "promoted": false,
+      "reason": "accuracy_hablante_no_visto mejora -0.0023, por debajo de 0.002"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "accuracy_hablante_no_visto": 0.9854,
+  "accuracy_peor_hablante": 0.953,
+  "accuracy_por_hablante": {
+    "FV1": 0.9927,
+    "FV2": 0.9902,
+    "FV3": 0.9988,
+    "MV1": 0.953,
+    "MV2": 0.9848,
+    "MV3": 0.9927
+  },
+  "ece_calibrado": 0.0015,
+  "temperatura": 1.2481
+}

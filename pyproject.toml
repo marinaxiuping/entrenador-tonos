@@ -1,8 +1,10 @@
 [project]
 name = "tonos"
-version = "0.1.0"
+version = "0.2.0"
 description = "Entrenador de tonos del mandarín: clasificación de tonos, API de la app y experimentos del TFM"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.163.2",
@@ -30,6 +32,7 @@ dependencies = [
 
 [project.scripts]
 tonos-api = "tonos.api:main"
+tonos-monitor = "tonos.monitoring:main"
 
 [build-system]
 requires = ["uv_build>=0.12.10,<0.13.0"]
@@ -74,5 +77,5 @@ ignore = ["B008", "B905"]
 source = ["tonos"]
 
 [tool.coverage.report]
-# Cobertura medida el 2026-11-29: 58 %. El umbral es el mínimo que pide la rúbrica de madurez.
+# Cobertura medida el 2026-11-29: 67 %. El umbral es el mínimo que pide la rúbrica de madurez.
 fail_under = 50

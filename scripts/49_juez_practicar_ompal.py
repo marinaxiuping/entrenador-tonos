@@ -18,7 +18,6 @@ Uso: uv run python scripts/49_juez_practicar_ompal.py
 
 import argparse
 import json
-import os
 from pathlib import Path
 
 import numpy as np
@@ -36,7 +35,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--root", default="data/raw/ompal/OMPAL-corpus-main")
 ap.add_argument("--predictions", default="outputs/escalera_dominio/ompal/predicciones.parquet")
 ap.add_argument("--contours", default="data/processed/contornos_ompal_praat.npz")
-ap.add_argument("--model", default=os.environ.get("TONOS_MODEL_PATH", "models/cnn_toneperfect_praat.pt"))
+ap.add_argument("--model", default="models/registry/v1/model.pt")
 ap.add_argument("--false-alarm", type=float, default=0.10)
 ap.add_argument("--partitions", type=int, default=5)
 ap.add_argument("--resamples", type=int, default=2000)

@@ -1,4 +1,4 @@
-"""Latencia de /api/analyze con el modelo real de Practicar (models/, versionado; pesa 110 KB)."""
+"""Latencia de /api/analyze con el champion del registro (models/registry/, versionado; pesa 110 KB)."""
 
 import io
 import statistics
@@ -12,8 +12,9 @@ from fastapi.testclient import TestClient
 
 from tonos.api import app, get_classifier
 from tonos.inference import ToneClassifier
+from tonos.registry import resolve_model_file
 
-MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "cnn_toneperfect_praat.pt"
+REGISTRY_DIR = Path(__file__).resolve().parents[1] / "models" / "registry"
 # Practicar analiza al soltar el botón de grabar: por encima de un segundo la espera se nota.
 MAX_MEDIAN_SECONDS = 1.0
 TIMED_REQUESTS = 5
@@ -33,7 +34,8 @@ def rising_voice(duration_s: float = 0.6) -> bytes:
 
 @pytest.fixture(scope="module")
 def client():
-    classifier = ToneClassifier(MODEL_PATH)
+    model_file, _ = resolve_model_file(REGISTRY_DIR, "champion")
+    classifier = ToneClassifier(model_file)
     app.dependency_overrides[get_classifier] = lambda: classifier
     yield TestClient(app)
     app.dependency_overrides.clear()

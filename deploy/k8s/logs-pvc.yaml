@@ -1,0 +1,11 @@
+# Logs JSONL de la API, que lee el CronJob de monitorización. ReadWriteOnce basta en un clúster de
+# un nodo (minikube); con varios nodos haría falta ReadWriteMany o enviar los logs a un agregador.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: tonos-logs
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi

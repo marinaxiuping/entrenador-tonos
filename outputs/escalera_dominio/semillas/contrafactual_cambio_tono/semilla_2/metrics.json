@@ -1,0 +1,43 @@
+{
+  "n_silabas_cambiadas": 2400,
+  "seed": 0,
+  "train_seed": 2,
+  "capa_por_fold": {
+    "0": 10,
+    "1": 10,
+    "2": 10,
+    "3": 10,
+    "4": 10
+  },
+  "manipulacion": {
+    "rmse_st_a_contorno_impuesto": 0.44338392824620215,
+    "rmse_st_a_resintesis_sin_cambios": 3.036992259356167,
+    "silabas_cambiadas_sin_f0": 13
+  },
+  "tasas": {
+    "cnn_silaba": {
+      "acepta_error": 0.1013,
+      "acierto_original": 0.7646,
+      "acierto_resintesis": 0.7371,
+      "detecta_cambio": 0.6813
+    },
+    "frase": {
+      "acepta_error": 0.1483,
+      "acierto_original": 0.8387,
+      "acierto_resintesis": 0.8146,
+      "detecta_cambio": 0.5979
+    },
+    "hubert": {
+      "acepta_error": 0.4746,
+      "acierto_original": 0.9683,
+      "acierto_resintesis": 0.9575,
+      "detecta_cambio": 0.31
+    },
+    "lexico_sin_audio": {
+      "acepta_error": 0.925,
+      "acierto_original": 0.925,
+      "acierto_resintesis": 0.925,
+      "detecta_cambio": 0.0221
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "n": {
+    "silabas_alumnos": 17001,
+    "errores": 2389,
+    "silabas_nativos": 713
+  },
+  "regla_de_la_app": {
+    "detecta": {
+      "tasa": 0.8669,
+      "ic95": [
+        0.8512,
+        0.8811
+      ]
+    },
+    "falsa_alarma": {
+      "tasa": 0.4661,
+      "ic95": [
+        0.4304,
+        0.5042
+      ]
+    },
+    "falsa_alarma_nativos": {
+      "tasa": 0.4839,
+      "ic95": [
+        0.3851,
+        0.5692
+      ]
+    },
+    "accuracy_nativos": 0.5161
+  },
+  "auc": {
+    "practicar": 0.7795,
+    "cnn_demo": 0.8312
+  },
+  "auc_practicar_menos_cnn_demo": {
+    "diferencia": -0.0517,
+    "ic95": [
+      -0.0625,
+      -0.0412
+    ]
+  },
+  "detecta_con_falsa_alarma_0.10": {
+    "practicar": {
+      "media": 0.3944,
+      "por_particion": [
+        0.4257,
+        0.3626,
+        0.3167,
+        0.4622,
+        0.4048
+      ]
+    },
+    "cnn_demo": {
+      "media": 0.5157,
+      "por_particion": [
+        0.5405,
+        0.5263,
+        0.3778,
+        0.5861,
+        0.5476
+      ]
+    }
+  }
+}

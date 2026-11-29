@@ -24,6 +24,7 @@ El CI ejecuta además `pip-audit` sobre `uv.lock` y `detect-secrets` sobre los f
 
 - Cada experimento es un script numerado en `scripts/` que lee de `data/` y escribe en `outputs/`. No renumeres los existentes: los huecos están documentados.
 - Si cambia un resultado que cita la app o un notebook, regenera `scripts/36_exportar_resultados.py` y el notebook afectado (ver README).
+- Un modelo nuevo para la app se registra con `scripts/51_registrar_modelo.py entrenar` y se promueve con `scripts/52_promover_modelo.py`. No edites ni sustituyas a mano los ficheros de `models/registry/`: la API comprueba sus hashes.
 - Las decisiones técnicas van en `.claude/context/decisions.md`, con fecha y motivo.
 
 ## Datos y secretos

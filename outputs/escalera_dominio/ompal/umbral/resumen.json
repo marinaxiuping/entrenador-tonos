@@ -1,0 +1,251 @@
+{
+  "cnn_silaba argmax": {
+    "detecta": {
+      "mean": 0.8885,
+      "min": 0.8581,
+      "max": 0.9063
+    },
+    "falsa_alarma": {
+      "mean": 0.4245,
+      "min": 0.3676,
+      "max": 0.4884
+    },
+    "falsa_alarma_nativos": {
+      "mean": 0.4081,
+      "min": 0.3176,
+      "max": 0.4308
+    }
+  },
+  "cnn_silaba fa_0.05": {
+    "umbral": {
+      "mean": 0.0065,
+      "min": 0.006,
+      "max": 0.0071
+    },
+    "detecta": {
+      "mean": 0.3406,
+      "min": 0.2056,
+      "max": 0.4411
+    },
+    "falsa_alarma": {
+      "mean": 0.0536,
+      "min": 0.0248,
+      "max": 0.0867
+    },
+    "falsa_alarma_nativos": {
+      "mean": 0.0102,
+      "min": 0.0077,
+      "max": 0.0203
+    }
+  },
+  "cnn_silaba fa_0.10": {
+    "umbral": {
+      "mean": 0.0246,
+      "min": 0.0234,
+      "max": 0.0265
+    },
+    "detecta": {
+      "mean": 0.5157,
+      "min": 0.3778,
+      "max": 0.5861
+    },
+    "falsa_alarma": {
+      "mean": 0.1037,
+      "min": 0.07,
+      "max": 0.1509
+    },
+    "falsa_alarma_nativos": {
+      "mean": 0.0227,
+      "min": 0.0154,
+      "max": 0.0405
+    }
+  },
+  "cnn_silaba fa_0.20": {
+    "umbral": {
+      "mean": 0.1001,
+      "min": 0.0961,
+      "max": 0.1083
+    },
+    "detecta": {
+      "mean": 0.7094,
+      "min": 0.6389,
+      "max": 0.7462
+    },
+    "falsa_alarma": {
+      "mean": 0.2047,
+      "min": 0.1596,
+      "max": 0.2856
+    },
+    "falsa_alarma_nativos": {
+      "mean": 0.098,
+      "min": 0.0846,
+      "max": 0.1284
+    }
+  },
+  "frase argmax": {
+    "detecta": {
+      "mean": 0.876,
+      "min": 0.8378,
+      "max": 0.9184
+    },
+    "falsa_alarma": {
+      "mean": 0.4104,
+      "min": 0.3545,
+      "max": 0.4799
+    },
+    "falsa_alarma_nativos": {
+      "mean": 0.3423,
+      "min": 0.25,
+      "max": 0.3654
+    }
+  },
+  "frase fa_0.05": {
+    "umbral": {
+      "mean": 0.0013,
+      "min": 0.0012,
+      "max": 0.0015
+    },
+    "detecta": {
+      "mean": 0.2977,
+      "min": 0.2145,
+      "max": 0.3946
+    },
+    "falsa_alarma": {
+      "mean": 0.0534,
+      "min": 0.031,
+      "max": 0.0991
+    },
+    "falsa_alarma_nativos": {
+      "mean": 0.0058,
+      "min": 0.0038,
+      "max": 0.0135
+    }
+  },
+  "frase fa_0.10": {
+    "umbral": {
+      "mean": 0.0048,
+      "min": 0.0045,
+      "max": 0.0054
+    },
+    "detecta": {
+      "mean": 0.4881,
+      "min": 0.3837,
+      "max": 0.5782
+    },
+    "falsa_alarma": {
+      "mean": 0.1035,
+      "min": 0.0717,
+      "max": 0.1672
+    },
+    "falsa_alarma_nativos": {
+      "mean": 0.0173,
+      "min": 0.0115,
+      "max": 0.0405
+    }
+  },
+  "frase fa_0.20": {
+    "umbral": {
+      "mean": 0.0323,
+      "min": 0.03,
+      "max": 0.0358
+    },
+    "detecta": {
+      "mean": 0.6937,
+      "min": 0.6465,
+      "max": 0.7789
+    },
+    "falsa_alarma": {
+      "mean": 0.2043,
+      "min": 0.15,
+      "max": 0.2848
+    },
+    "falsa_alarma_nativos": {
+      "mean": 0.087,
+      "min": 0.0808,
+      "max": 0.1081
+    }
+  },
+  "hubert argmax": {
+    "detecta": {
+      "mean": 0.8445,
+      "min": 0.8243,
+      "max": 0.8707
+    },
+    "falsa_alarma": {
+      "mean": 0.2625,
+      "min": 0.2168,
+      "max": 0.3313
+    },
+    "falsa_alarma_nativos": {
+      "mean": 0.0774,
+      "min": 0.0731,
+      "max": 0.0946
+    }
+  },
+  "hubert fa_0.05": {
+    "umbral": {
+      "mean": 0.0011,
+      "min": 0.001,
+      "max": 0.0014
+    },
+    "detecta": {
+      "mean": 0.3067,
+      "min": 0.2389,
+      "max": 0.4082
+    },
+    "falsa_alarma": {
+      "mean": 0.0523,
+      "min": 0.0357,
+      "max": 0.0998
+    },
+    "falsa_alarma_nativos": {
+      "mean": 0.0141,
+      "min": 0.0077,
+      "max": 0.0203
+    }
+  },
+  "hubert fa_0.10": {
+    "umbral": {
+      "mean": 0.0098,
+      "min": 0.0089,
+      "max": 0.0124
+    },
+    "detecta": {
+      "mean": 0.5329,
+      "min": 0.4722,
+      "max": 0.6122
+    },
+    "falsa_alarma": {
+      "mean": 0.1085,
+      "min": 0.0802,
+      "max": 0.1803
+    },
+    "falsa_alarma_nativos": {
+      "mean": 0.0235,
+      "min": 0.0192,
+      "max": 0.0405
+    }
+  },
+  "hubert fa_0.20": {
+    "umbral": {
+      "mean": 0.1886,
+      "min": 0.1742,
+      "max": 0.2148
+    },
+    "detecta": {
+      "mean": 0.7807,
+      "min": 0.7635,
+      "max": 0.8163
+    },
+    "falsa_alarma": {
+      "mean": 0.2125,
+      "min": 0.1695,
+      "max": 0.2902
+    },
+    "falsa_alarma_nativos": {
+      "mean": 0.0572,
+      "min": 0.05,
+      "max": 0.0743
+    }
+  }
+}

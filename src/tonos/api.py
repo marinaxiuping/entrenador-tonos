@@ -4,7 +4,10 @@ Las rutas van bajo /api. Si existe el build del frontend, se sirve en / desde el
 proceso, de modo que frontend y API comparten origen y no hace falta CORS.
 
 Configuración por variables de entorno (ver .env.example):
-  TONOS_MODEL_PATH     artefacto de 25_entrenar_cnn_final.py
+  TONOS_MODEL_REGISTRY registro de versiones del modelo de Practicar (tonos.registry)
+  TONOS_MODEL_ALIAS    alias que se sirve del registro (champion por defecto)
+  TONOS_LOG_LEVEL      nivel de los logs JSON (INFO por defecto)
+  TONOS_LOG_FILE       fichero JSONL donde se copian los logs para tonos-monitor (opcional)
   TONOS_MAX_UPLOAD_MB  tamaño máximo de cada audio subido
   TONOS_FRONTEND_DIR   build del frontend (npm run build en frontend/)
   TONOS_TONE_PERFECT_DIR  corpus Tone Perfect descargado; si no existe, no se sirve la voz
@@ -22,7 +25,9 @@ from __future__ import annotations
 import argparse
 import base64
 import io
+import logging
 import os
+import time
 from contextlib import asynccontextmanager
 from dataclasses import asdict
 
@@ -39,11 +44,16 @@ from pydantic import BaseModel
 from tonos.f0 import SR
 from tonos.inference import NoVoiceDetected, SpeakerProfile, ToneClassifier
 from tonos.lab import LabRequestError, ToneJudgeLab
+from tonos.logging_config import configure_logging
 from tonos.rate_limit import SlidingWindowRateLimiter
+from tonos.registry import check_signature, resolve_model_file
 from tonos.reference_audio import ReferenceAudioLibrary
 from tonos.resynthesis import resynthesize_with_contour
 
-MODEL_PATH = os.environ.get("TONOS_MODEL_PATH", "models/cnn_toneperfect_praat.pt")
+MODEL_REGISTRY_DIR = os.environ.get("TONOS_MODEL_REGISTRY", "models/registry")
+MODEL_ALIAS = os.environ.get("TONOS_MODEL_ALIAS", "champion")
+LOG_LEVEL = os.environ.get("TONOS_LOG_LEVEL", "INFO")
+LOG_FILE = os.environ.get("TONOS_LOG_FILE") or None
 FRONTEND_DIR = os.environ.get("TONOS_FRONTEND_DIR", "frontend/dist")
 TONE_PERFECT_DIR = os.environ.get("TONOS_TONE_PERFECT_DIR", "data/raw/toneperfect")
 LAB_DIR = os.environ.get("TONOS_LAB_DIR", "models/laboratorio")
@@ -55,11 +65,19 @@ HEAVY_REQUESTS_PER_MINUTE = int(os.environ.get("TONOS_HEAVY_REQUESTS_PER_MINUTE"
 MAX_CALIBRATION_FILES = 12
 MAX_RESYNTHESIS_RATE = 48_000
 
+logger = logging.getLogger("tonos.api")
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    configure_logging(LOG_LEVEL, LOG_FILE)
     # Se carga al arrancar para fallar de inmediato si falta el modelo, no en la primera petición.
-    app.state.classifier = ToneClassifier(MODEL_PATH)
+    model_file, model_entry = resolve_model_file(MODEL_REGISTRY_DIR, MODEL_ALIAS)
+    app.state.classifier = ToneClassifier(model_file)
+    classifier = app.state.classifier
+    check_signature(model_entry["signature"], {"n_points": classifier.n_points, "tones": classifier.tones})
+    app.state.model_version = model_entry["version"]
+    logger.info("modelo_cargado", extra={"fields": {"model_version": model_entry["version"], "alias": MODEL_ALIAS}})
     # El laboratorio descarga HuBERT (~380 MB) la primera vez; es opcional para poder
     # desplegar solo la práctica.
     app.state.lab = ToneJudgeLab(LAB_DIR, LAB_DEVICE) if os.path.isdir(LAB_DIR) else None
@@ -203,7 +221,8 @@ def calibrate(files: list[UploadFile] = File(..., description="Una sílaba en lo
 
 
 @router.post("/analyze", response_model=AnalysisResponse)
-def analyze(file: UploadFile = File(...),
+def analyze(request: Request,
+            file: UploadFile = File(...),
             reference_hz: float = Form(..., gt=0),
             fmin: float = Form(..., gt=0),
             fmax: float = Form(..., gt=0),
@@ -211,16 +230,27 @@ def analyze(file: UploadFile = File(...),
             classifier: ToneClassifier = Depends(get_classifier)) -> AnalysisResponse:
     profile = speaker_profile(reference_hz, fmin, fmax)
     check_tone(target_tone, classifier)
+    model_version = getattr(request.app.state, "model_version", None)
+    start = time.perf_counter()
     try:
         result = classifier.analyze(read_waveform(file), profile, target_tone)
     except NoVoiceDetected as error:
+        logger.warning("sin_voz", extra={"fields": {"endpoint": "/api/analyze", "model_version": model_version}})
         raise HTTPException(422, str(error)) from error
+    correct = None if target_tone is None else result.tone == target_tone
+    # Ni audio ni datos del cliente: solo lo necesario para medir volumen, confianza y drift.
+    logger.info("prediccion", extra={"fields": {
+        "endpoint": "/api/analyze", "model_version": model_version,
+        "latency_ms": round((time.perf_counter() - start) * 1000, 1),
+        "tone": result.tone, "confidence": max(result.probabilities.values()),
+        "target_tone": target_tone, "correct": correct,
+    }})
     return AnalysisResponse(
         tone=result.tone,
         probabilities=result.probabilities,
         contour_st=result.contour_st,
         target_contour_st=result.target_contour_st,
-        correct=None if target_tone is None else result.tone == target_tone,
+        correct=correct,
     )
 
 

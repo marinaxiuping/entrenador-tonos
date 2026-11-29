@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tonos-api
+  labels:
+    app: tonos-api
+spec:
+  # Una réplica: el límite de peticiones (tonos.rate_limit) vive en memoria del proceso.
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tonos-api
+  template:
+    metadata:
+      labels:
+        app: tonos-api
+    spec:
+      securityContext:
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+        - name: api
+          image: tonos-app
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 7860
+          env:
+            - name: TONOS_MODEL_ALIAS
+              value: champion
+            - name: TONOS_LOG_FILE
+              value: /var/log/tonos/inferencia.jsonl
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              memory: 3Gi
+          # El arranque carga HuBERT y precalienta la demo (~10-30 s en CPU).
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 30
+            failureThreshold: 3
+          volumeMounts:
+            - name: logs
+              mountPath: /var/log/tonos
+      volumes:
+        - name: logs
+          persistentVolumeClaim:
+            claimName: tonos-logs

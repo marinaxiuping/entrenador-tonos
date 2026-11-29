@@ -1,4 +1,4 @@
-# Model card: CNN de Practicar (`cnn_toneperfect_praat.pt`)
+# Model card: CNN de Practicar (`registry/v1/model.pt`, champion)
 
 ## Uso previsto
 
@@ -10,7 +10,7 @@ Clasifica el tono (1 a 4) de una sílaba aislada del mandarín grabada por un al
 - **Entrada:** el F0 de la grabación (Praat), corregido de saltos de octava con el perfil de voz del usuario, en semitonos respecto a su tono medio y remuestreado a 64 puntos. La red recibe el contorno y su derivada, con forma `(N, 2, 64)` en `float32`.
 - **Salida:** probabilidades de los tonos `[1, 2, 3, 4]` calibradas con temperature scaling (T = 1,283).
 - **Artefacto:** diccionario de `torch.save` que se carga con `weights_only=True`. Contiene `state_dict`, `n_points`, `tones`, `f0_method`, `temperature`, `target_contours` (el contorno medio de cada tono) y `training` (hiperparámetros, semilla, número de muestras y hablantes).
-- **Generado por:** `scripts/25_entrenar_cnn_final.py --method praat`. La temperatura sale de `scripts/22_calibrar_toneperfect.py`.
+- **Generado por:** `scripts/25_entrenar_cnn_final.py --method praat`. La temperatura sale de `scripts/22_calibrar_toneperfect.py`. Se registró con `scripts/51_registrar_modelo.py importar`; las versiones nuevas se entrenan con `51 entrenar`.
 
 ## Datos de entrenamiento
 
@@ -35,6 +35,15 @@ La cifra de OMPAL es solo una cota: el modelo se aplica a sílabas cortadas de f
 - La temperatura se calibró con los modelos de cada fold y se aplica al modelo final, entrenado con más datos. Es una aproximación.
 - La licencia CC BY-NC de Tone Perfect impide el uso comercial del modelo.
 
-## Versionado
+## Versiones
 
-Hay una sola versión, que es la línea base. Se versiona con git en `models/`: cada cambio del artefacto es un commit, y los metadatos de `training` dicen con qué se entrenó.
+Las versiones viven en `models/registry/` (README, «Ciclo del modelo»). Cada una registra el hash de sus datos de entrenamiento, que está en `data/catalog.json`, sus métricas, la firma y el baseline de monitorización.
+
+| Versión | Alias | Accuracy con hablante no visto | Peor hablante | Descripción |
+|---|---|---|---|---|
+| 1 | `baseline`, `champion` | 0,9877 | 0,9628 (MV1) | El modelo de esta ficha, entrenado el 2026-11-17 |
+| 2 | `challenger` | 0,9854 | 0,9530 (MV1) | Misma receta con la semilla 1. No se promovió: queda por debajo de la v1 |
+
+## Monitorización y reentrenamiento
+
+En producción, `tonos-monitor` compara la confianza y los tonos predichos con el baseline out-of-fold de la versión servida, y alerta si el PSI pasa de 0,25. Una alerta de confianza mantenida indica audio fuera de dominio, que es el fallo conocido del modelo. En ese caso se reentrena con datos nuevos etiquetados, se registra la candidata y se promueve solo si supera el criterio de `scripts/52_promover_modelo.py`.

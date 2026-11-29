@@ -1,0 +1,71 @@
+{
+  "rango_calibracion_st": {
+    "FV1": 11.4888179389087,
+    "FV2": 8.120663638714877,
+    "FV3": 6.750353538003951,
+    "MV1": 6.899707355315515,
+    "MV2": 9.541168127685346,
+    "MV3": 10.077217695431617
+  },
+  "rmse_medio_st": {
+    "plantilla": 2.1335,
+    "duracion": 2.1988,
+    "duracion_rango": 2.177
+  },
+  "rmse_por_hablante_st": {
+    "FV1": {
+      "plantilla": 1.9033,
+      "duracion": 1.826,
+      "duracion_rango": 2.2985
+    },
+    "FV2": {
+      "plantilla": 2.1302,
+      "duracion": 2.1206,
+      "duracion_rango": 2.1893
+    },
+    "FV3": {
+      "plantilla": 1.755,
+      "duracion": 1.7898,
+      "duracion_rango": 1.7447
+    },
+    "MV1": {
+      "plantilla": 2.7157,
+      "duracion": 2.932,
+      "duracion_rango": 2.6441
+    },
+    "MV2": {
+      "plantilla": 1.6793,
+      "duracion": 1.7244,
+      "duracion_rango": 1.7523
+    },
+    "MV3": {
+      "plantilla": 2.6171,
+      "duracion": 2.7998,
+      "duracion_rango": 2.4328
+    }
+  },
+  "rmse_por_tono_st": {
+    "1": {
+      "plantilla": 1.3449,
+      "duracion": 1.4902,
+      "duracion_rango": 1.5189
+    },
+    "2": {
+      "plantilla": 1.3867,
+      "duracion": 1.3898,
+      "duracion_rango": 1.3851
+    },
+    "3": {
+      "plantilla": 2.584,
+      "duracion": 2.896,
+      "duracion_rango": 2.7245
+    },
+    "4": {
+      "plantilla": 3.2179,
+      "duracion": 3.0189,
+      "duracion_rango": 3.0792
+    }
+  },
+  "hablantes_donde_gana_duracion_rango": 3,
+  "alpha": 1.0
+}
