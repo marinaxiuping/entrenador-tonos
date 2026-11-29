@@ -23,7 +23,7 @@ export function ToneShape({ tone }: { tone: number }) {
   const levels = CHAO_LEVELS[tone];
   if (!levels) return null;
   return (
-    <svg className="tone-shape" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
+    <svg className={`tone-shape tone-${tone}`} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
       <line className="tone-shape-guide" x1={MARGIN} x2={WIDTH - MARGIN} y1={HEIGHT / 2} y2={HEIGHT / 2} />
       <path className="tone-shape-line" d={shapePath(levels)} />
     </svg>

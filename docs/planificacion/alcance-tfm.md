@@ -1,6 +1,6 @@
 # TFM — Entrenador de tonos del mandarín
 
-Máster en Data Science e IA (enfoque ML). Entrega: menos de un mes desde el 15 nov 2026 (fecha exacta: _pendiente_).
+Máster en Data Science e IA (enfoque ML). Entrega: menos de un mes desde el 15 nov 2026 (proyecto final: 9 dic 2026).
 
 ## Idea
 App interactiva para aprender tonos del mandarín: grabas, el modelo clasifica el tono, ves tu curva de pitch frente a la objetivo, escuchas **tu propia voz corregida** y practicas con un **modo juego** controlado por la voz.

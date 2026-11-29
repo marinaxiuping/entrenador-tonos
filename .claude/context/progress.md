@@ -9,8 +9,8 @@ El detalle de cada paso está en los notebooks (`01` Tone Perfect, `02` escalera
 - Memoria: `docs/memoria/` (HTML → PDF con Edge, 20 páginas, figuras de `figuras.py`, capturas de `capturas.py`, referencias verificadas en `sources/`).
 - Calidad: 47 tests, CI en `.github/workflows/ci.yml`, pasa en GitHub (2026-11-22). Acciones subidas a versiones con Node 24 (checkout v5, setup-node v5, setup-python v6).
 
-## Sesión del 2026-11-21 (resumen)
-Alineamiento de OMPAL dado por bueno a oído; umbral por partición (`44`); detector entrenado con alumnos (`45`-`47`) e integrado en la demo; errores fabricados en la demo (`48`); tesis reformulada y llevada al notebook 02 y a Resultados; auditoría (donantes de la demo, AUC pareada, fuga de C, cota del juez de Practicar `49`, tests de API y evaluación, CI, imagen Docker, precalentamiento); despliegue en Hugging Face con ZeroGPU; memoria completa con referencias verificadas; repo organizado para la entrega. Commits hechos por la usuaria: `d0e65b7`; lo posterior está sin commit (comandos en la última respuesta de la sesión).
+## Sesión del 2026-11-22 (resumen)
+Modo juego añadido (pilar D): primero «seguir la curva» con YIN en el navegador (commit `a71b2ae`), sustituido por «Las habitaciones» juzgado por el modelo de Practicar, con estética de casa china tradicional. Arreglado el arranque del Space en ZeroGPU (aviso `zerogpu_startup` en `deploy/hf_space/app.py`). Memoria actualizada (20 páginas). CI en verde en GitHub con acciones en Node 24. Space actualizado con la última versión del juego. Todo commiteado y subido salvo esta nota de estado.
 
 ## Cifras clave
 - Tone Perfect (hablante no visto): LightGBM 0,983 · CNN 0,988 · HuBERT 0,990. CNN calibrada (T 1,28) en la app.
@@ -18,9 +18,11 @@ Alineamiento de OMPAL dado por bueno a oído; umbral por partición (`44`); dete
 - Contrafactual de cambio de tono (`34`): detecta CNN 0,675 · frase 0,598 · HuBERT 0,310.
 - OMPAL (17.001 sílabas, 46 alumnos): AUC CNN 0,831 · frase 0,830 · HuBERT 0,859 (HuBERT − CNN +0,028 [0,016; 0,040]). Al 10 % de falsa alarma: 0,52 / 0,49 / 0,53; detector entrenado con alumnos 0,68 (gana en las 5 particiones). Juez de Practicar en habla continua: AUC 0,780 (solo cota).
 
-## Pendiente para la entrega
+## Pendiente
+- Rediseño visual «estudio oscuro» (2026-11-29): `frontend/src/styles.css` reescrito, un color por tono (clase `tone-N`). Subido al Space el 2026-11-29 (sirve el CSS nuevo); sin commit en git. Las capturas de la memoria (`docs/memoria/figuras/app_*.jpg`) siguen con el diseño anterior.
+- **Siguiente sesión: preparar la presentación del TFM.** Antes de empezar, preguntar a la usuaria duración, formato (deck en claude.ai o .pptx), si hará demo en directo y ante quién (tribunal o presentación interna). Ideas previstas en «Avisos» (última línea).
 - Juego «Las habitaciones» (2026-11-22): sustituye al de seguir la curva (ese está en el commit `a71b2ae`). Juzga el modelo de Practicar (`/api/analyze`); probado de punta a punta con voces de Tone Perfect como micrófono simulado (a3 abre la buena, a1 cae en la trampa del T1, a2 no abre ninguna y, desde el cambio de regla, también quita vida). Memoria actualizada (sección 9, figura 7, tabla de decisiones, límites, resumen; 20 páginas). Estética de casa china tradicional añadida después y subida al Space. Space: arreglado el arranque en ZeroGPU. Probado por la usuaria con micrófono real: funciona.
-- Repo en GitHub (`origin`), CI en verde. Nada pendiente para la entrega del 2026-12-12.
+- Repo en GitHub (`origin`), CI en verde. Nada pendiente para la entrega del proyecto final, el 2026-12-09. Solo se evalúa la exposición oral (confirmado el 2026-11-29): no piden memoria ni documentos largos, y las entregas parciales de `pdfs/` son solo orientativas. La memoria existente queda como material de apoyo.
 
 Hecho el 2026-11-22 (según la usuaria): Space público comprobado sin sesión, memoria revisada, app probada con micrófono en Chrome, Firefox y Safari.
 
@@ -41,4 +43,4 @@ Orden completo de los scripts en el README. Si cambian resultados: regenerar el 
 - Supuesto sin verificar en `43`: la posición del voto en el JSON de OMPAL es siempre el mismo anotador.
 - El entrenamiento del detector usa parámetros de scikit-learn 1.9 (`use_legacy_attributes`); en el Space (Python 3.10, scikit-learn 1.7) solo se infiere, así que no afecta.
 - `npm audit`: ReDoS en picomatch (herramienta de build de Vite), sin arreglo salvo bajar a Vite 6. No llega al navegador.
-- Presentación interna prevista: abrir con la demo «¿Quién corrige?» y la tabla que se invierte; llevar respondido falta de hispanohablantes, ajuste fino frente a aumentación contrafactual, errores sintéticos frente a reales y licencia CC BY-NC de Tone Perfect.
+- Presentación interna prevista: abrir con la demo «¿Quién corrige?» y la tabla que se invierte; llevar respondido falta de hispanohablantes, ajuste fino frente a aumentación contrafactual, errores sintéticos frente a reales y licencia CC BY-NC de Tone Perfect, y privacidad (voces de los corpus identificadas solo por código; la API no guarda las grabaciones).

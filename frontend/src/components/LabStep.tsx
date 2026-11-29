@@ -138,7 +138,7 @@ export function LabStep() {
                 type="button"
                 role="radio"
                 aria-checked={tone === imposedTone}
-                className={tone === imposedTone ? "selected" : undefined}
+                className={`tone-${tone}${tone === imposedTone ? " selected" : ""}`}
                 onClick={() => setImposedTone(tone)}
                 disabled={tone === syllable.tone}
               >

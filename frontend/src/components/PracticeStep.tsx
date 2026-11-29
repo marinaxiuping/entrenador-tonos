@@ -116,7 +116,7 @@ export function PracticeStep({ profile, onRecalibrate }: PracticeStepProps) {
               type="button"
               role="radio"
               aria-checked={tone === targetTone}
-              className={tone === targetTone ? "selected" : undefined}
+              className={`tone-${tone}${tone === targetTone ? " selected" : ""}`}
               onClick={() => setTargetTone(tone)}
               disabled={!entry}
             >
