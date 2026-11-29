@@ -63,7 +63,8 @@ def update_requirements(exclude_newer: str) -> None:
 def assemble_space(out: Path, tone_perfect: Path) -> None:
     frontend = ROOT / "frontend" / "dist"
     for required, hint in [(frontend / "index.html", "compila el frontend: cd frontend; npm run build"),
-                           (ROOT / "models" / "laboratorio" / "detector_ompal.pt", "faltan los modelos de la demo (35 y 47)"),
+                           (ROOT / "models" / "laboratorio" / "detector_ompal.pt",
+                            "faltan los modelos de la demo (35 y 47)"),
                            (TEMPLATE / "requirements.txt", "genera los requisitos con --update-requirements"),
                            (tone_perfect, "faltan las grabaciones de Tone Perfect")]:
         if not required.exists():

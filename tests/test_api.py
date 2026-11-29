@@ -60,6 +60,13 @@ def profile_form(**changes) -> dict:
     return {"reference_hz": "200", "fmin": "75", "fmax": "400", **changes}
 
 
+def test_health_reports_ok(client):
+    response = client.get("/api/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
 class TestLabJudge:
     def test_returns_tone_verdicts_and_detector_alert(self, client):
         response = client.post("/api/lab/judge", json={"utterance_id": "frase", "syllable_index": 0, "imposed_tone": 1})
@@ -99,7 +106,8 @@ class TestAnalyze:
         assert client.post("/api/analyze", files=wav_upload(), data=profile_form(target_tone="5")).status_code == 422
 
     def test_inverted_pitch_range_is_422(self, client):
-        assert client.post("/api/analyze", files=wav_upload(), data=profile_form(fmin="400", fmax="75")).status_code == 422
+        response = client.post("/api/analyze", files=wav_upload(), data=profile_form(fmin="400", fmax="75"))
+        assert response.status_code == 422
 
     def test_silent_recording_is_422(self, client):
         app.dependency_overrides[get_classifier] = lambda: FakeClassifier(has_voice=False)

@@ -17,7 +17,7 @@ class LinearProbe:
         self.C = C
         self.max_iter = max_iter
 
-    def fit(self, x: torch.Tensor, labels: torch.Tensor) -> "LinearProbe":
+    def fit(self, x: torch.Tensor, labels: torch.Tensor) -> LinearProbe:
         self.mean = x.mean(dim=0)
         self.std = x.std(dim=0).clamp_min(1e-6)
         z = (x - self.mean) / self.std
@@ -46,7 +46,7 @@ class LinearProbe:
                 "weight": self.linear.weight.detach().cpu(), "bias": self.linear.bias.detach().cpu()}
 
     @classmethod
-    def from_state_dict(cls, state: dict[str, torch.Tensor], device: str = "cpu") -> "LinearProbe":
+    def from_state_dict(cls, state: dict[str, torch.Tensor], device: str = "cpu") -> LinearProbe:
         probe = cls(n_classes=state["weight"].shape[0])
         probe.mean, probe.std = state["mean"].to(device), state["std"].to(device)
         probe.linear = nn.Linear(state["weight"].shape[1], probe.n_classes).to(device)

@@ -89,6 +89,6 @@ np.savez_compressed(out / "contornos_aishell3_praat.npz", contours=contours)
 missing = np.isnan(contours).all(axis=1)
 print(f"{len(syllables)} sílabas, sin F0 suficiente: {missing.mean() * 100:.1f}% "
       f"(por tono: {syllables[missing].tone.value_counts().sort_index().to_dict()})")
-print("Referencia por hablante (Hz): mediana %.0f, rango %.0f-%.0f"
-      % (np.median(list(references.values())), min(references.values()), max(references.values())))
+print(f"Referencia por hablante (Hz): mediana {np.median(list(references.values())):.0f}, "
+      f"rango {min(references.values()):.0f}-{max(references.values()):.0f}")
 print(f"Guardado en {out}/")

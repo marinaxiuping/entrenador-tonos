@@ -14,11 +14,12 @@ Configuración por variables de entorno (ver .env.example):
   TONOS_HEAVY_REQUESTS_PER_MINUTE  peticiones por minuto y cliente a /api/resynthesize y
                        /api/lab/judge, que ocupan la CPU cientos de milisegundos cada una
 
-Arranque: uv run --env-file .env uvicorn tonos.api:app
+Arranque: uv run --env-file .env tonos-api  (o uvicorn tonos.api:app)
 """
 
 from __future__ import annotations
 
+import argparse
 import base64
 import io
 import os
@@ -28,6 +29,7 @@ from dataclasses import asdict
 import librosa
 import numpy as np
 import soundfile as sf
+import uvicorn
 from fastapi import APIRouter, Depends, FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi import Path as PathParam
 from fastapi.responses import FileResponse
@@ -161,8 +163,8 @@ def decode_upload(upload: UploadFile) -> tuple[np.ndarray, int]:
         raise HTTPException(413, f"{upload.filename}: supera {MAX_UPLOAD_BYTES // (1024 * 1024)} MB")
     try:
         samples, sample_rate = sf.read(io.BytesIO(content), dtype="float32", always_2d=True)
-    except sf.LibsndfileError:
-        raise HTTPException(400, f"{upload.filename}: formato no soportado (wav, flac, ogg o mp3)")
+    except sf.LibsndfileError as error:
+        raise HTTPException(400, f"{upload.filename}: formato no soportado (wav, flac, ogg o mp3)") from error
     return samples.mean(axis=1), sample_rate
 
 
@@ -196,7 +198,7 @@ def calibrate(files: list[UploadFile] = File(..., description="Una sílaba en lo
     try:
         profile = classifier.build_profile([read_waveform(f) for f in files])
     except NoVoiceDetected as error:
-        raise HTTPException(422, str(error))
+        raise HTTPException(422, str(error)) from error
     return ProfileResponse(reference_hz=profile.reference_hz, fmin=profile.fmin, fmax=profile.fmax)
 
 
@@ -212,7 +214,7 @@ def analyze(file: UploadFile = File(...),
     try:
         result = classifier.analyze(read_waveform(file), profile, target_tone)
     except NoVoiceDetected as error:
-        raise HTTPException(422, str(error))
+        raise HTTPException(422, str(error)) from error
     return AnalysisResponse(
         tone=result.tone,
         probabilities=result.probabilities,
@@ -271,7 +273,7 @@ def lab_judge(request: JudgeRequest, lab: ToneJudgeLab = Depends(get_lab)) -> Ju
     try:
         result = lab.judge(request.utterance_id, request.syllable_index, request.imposed_tone)
     except LabRequestError as error:
-        raise HTTPException(422, str(error))
+        raise HTTPException(422, str(error)) from error
     return JudgeResponse(
         original_tone=result.original_tone,
         imposed_tone=result.imposed_tone,
@@ -286,3 +288,12 @@ app.include_router(router)
 # Después de las rutas de la API, para que el frontend no las tape.
 if os.path.isdir(FRONTEND_DIR):
     app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+
+
+def main() -> None:
+    """Entry point ``tonos-api``: arranca la API (y el frontend, si está compilado) con uvicorn."""
+    parser = argparse.ArgumentParser(description="API del entrenador de tonos")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args()
+    uvicorn.run(app, host=args.host, port=args.port)

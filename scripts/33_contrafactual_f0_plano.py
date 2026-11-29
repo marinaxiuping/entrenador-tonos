@@ -45,7 +45,7 @@ ap.add_argument("--embeddings", default="data/interim/embeddings/aishell3_chines
 ap.add_argument("--hubert-metrics", default="outputs/escalera_dominio/aishell3_hubert/metrics.json",
                 help="capa elegida por fold y C del script 31")
 ap.add_argument("--model", default="TencentGameMate/chinese-hubert-base")
-ap.add_argument("--revision", default="fce0375452b1dd6c080ac3248d423d4d037bc831")
+ap.add_argument("--revision", default="fce0375452b1dd6c080ac3248d423d4d037bc831")  # pragma: allowlist secret (commit de chinese-hubert-base)
 ap.add_argument("--utterances-per-speaker", type=int, default=60)
 ap.add_argument("--folds", type=int, default=5)
 ap.add_argument("--seed", type=int, default=0)

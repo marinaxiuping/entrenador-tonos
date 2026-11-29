@@ -79,7 +79,7 @@ syl["dur"] = syl.end - syl.start
 syl.to_csv(out / "alineamiento_silabas.csv", index=False)
 
 print("\nDuración de sílaba (s):", syl.dur.describe().round(3).to_dict())
-print("Score CTC por sílaba: mediana %.3f | p10 %.3f" % (syl.score.median(), syl.score.quantile(0.1)))
+print(f"Score CTC por sílaba: mediana {syl.score.median():.3f} | p10 {syl.score.quantile(0.1):.3f}")
 print(f"Sílabas < 50 ms (sospechosas): {(syl.dur < 0.05).mean() * 100:.1f}%")
 
 # --- Bisílabos ---

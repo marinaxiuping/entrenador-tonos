@@ -23,7 +23,7 @@ from tonos.f0 import load, trim_silence
 ap = argparse.ArgumentParser()
 ap.add_argument("--root", default="data/raw/toneperfect")
 ap.add_argument("--model", default="TencentGameMate/chinese-hubert-base")
-ap.add_argument("--revision", default="fce0375452b1dd6c080ac3248d423d4d037bc831")
+ap.add_argument("--revision", default="fce0375452b1dd6c080ac3248d423d4d037bc831")  # pragma: allowlist secret (commit de chinese-hubert-base)
 ap.add_argument("--out", default="data/interim/embeddings")
 args = ap.parse_args()
 

@@ -28,6 +28,9 @@ dependencies = [
     "uvicorn[standard]>=0.54.0",
 ]
 
+[project.scripts]
+tonos-api = "tonos.api:main"
+
 [build-system]
 requires = ["uv_build>=0.12.10,<0.13.0"]
 build-backend = "uv_build"
@@ -47,4 +50,29 @@ dev = [
     "nbconvert>=7.17.2",
     "nbformat>=5.11.1",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff==0.17.6",
 ]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+# B008: FastAPI declara las dependencias y los campos de formulario como llamadas en los
+# argumentos por defecto. B905: añadir strict=True a cada zip cambiaría el comportamiento de
+# código ya validado sin un fallo concreto que lo justifique.
+ignore = ["B008", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+# Scripts de experimentos ya ejecutados: sus líneas largas son textos de ayuda, informes y
+# párrafos del notebook 02; partirlas no cambia nada y ensucia el historial de los resultados.
+"scripts/*" = ["E501"]
+
+[tool.coverage.run]
+source = ["tonos"]
+
+[tool.coverage.report]
+# Cobertura medida el 2026-11-29: 58 %. El umbral es el mínimo que pide la rúbrica de madurez.
+fail_under = 50

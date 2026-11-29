@@ -25,7 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--root", default="data/raw/aishell3")
 ap.add_argument("--syllables", default="data/processed/silabas_aishell3_praat.parquet")
 ap.add_argument("--model", default="TencentGameMate/chinese-hubert-base")
-ap.add_argument("--revision", default="fce0375452b1dd6c080ac3248d423d4d037bc831")
+ap.add_argument("--revision", default="fce0375452b1dd6c080ac3248d423d4d037bc831")  # pragma: allowlist secret (commit de chinese-hubert-base)
 ap.add_argument("--out", default="data/interim/embeddings")
 args = ap.parse_args()
 
@@ -48,7 +48,7 @@ for (speaker, utt), rows in tqdm(table.groupby(["speaker", "utt"], sort=False), 
     means = encoder.segment_means(waveform, list(zip(rows.start, rows.end))).astype(np.float16)
     for layer, array in enumerate(layers):
         array[rows.index] = means[:, layer]
-for array, path in zip(layers, partial):
+for array in layers:
     array.flush()
     del array
 layers.clear()

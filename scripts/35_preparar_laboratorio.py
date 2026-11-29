@@ -42,7 +42,7 @@ ap.add_argument("--syllables", default="data/processed/silabas_aishell3_praat.pa
 ap.add_argument("--contours", default="data/processed/contornos_aishell3_praat.npz")
 ap.add_argument("--embeddings", default="data/interim/embeddings/aishell3_chinese-hubert-base")
 ap.add_argument("--model", default="TencentGameMate/chinese-hubert-base")
-ap.add_argument("--revision", default="fce0375452b1dd6c080ac3248d423d4d037bc831")
+ap.add_argument("--revision", default="fce0375452b1dd6c080ac3248d423d4d037bc831")  # pragma: allowlist secret (commit de chinese-hubert-base)
 ap.add_argument("--hubert-metrics", default="outputs/escalera_dominio/aishell3_hubert/metrics.json",
                 help="métricas del script 31, con la capa elegida para cada fold")
 ap.add_argument("--layer", type=int, help="capa de HuBERT; por defecto, la que eligió el script 31 para el fold reservado")

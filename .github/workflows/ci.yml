@@ -25,8 +25,36 @@ jobs:
           uv pip install --python .venv --no-deps \
             --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu torchaudio==2.8.0+cpu
           uv pip install --python .venv --no-deps .
-      - name: Tests
-        run: .venv/bin/python -m pytest -q
+      - name: Lint
+        run: .venv/bin/ruff check .
+      # El umbral de cobertura está en pyproject.toml ([tool.coverage.report]).
+      - name: Tests y cobertura
+        run: .venv/bin/python -m pytest -q --cov
+      # Se auditan las versiones de uv.lock (dev incluidas) contra PyPI, quitando el sufijo +cu128
+      # de torch, que PyPI no conoce. Las CVE ignoradas de torch 2.8 están en decisions.md: la
+      # API solo carga sus propios artefactos (weights_only=True) desde rutas de configuración, y
+      # pasar a torch >= 2.10 obligaría a repetir los experimentos.
+      - name: Auditoría de dependencias
+        run: |
+          uv export --frozen --no-hashes --no-emit-project --no-header --no-annotate \
+            | sed 's/+cu128//' > requirements-audit.txt
+          uvx pip-audit==2.10.1 --no-deps --disable-pip -r requirements-audit.txt \
+            --ignore-vuln PYSEC-2025-193 --ignore-vuln PYSEC-2025-194 --ignore-vuln PYSEC-2025-195 \
+            --ignore-vuln PYSEC-2025-203 --ignore-vuln PYSEC-2025-204 --ignore-vuln PYSEC-2025-206 \
+            --ignore-vuln PYSEC-2026-139 --ignore-vuln PYSEC-2026-1856 --ignore-vuln PYSEC-2026-2286
+
+  leak-scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11.9"
+      # Los falsos positivos (revisiones de HuBERT en scripts/) se marcan en línea con el pragma de detect-secrets.
+      - name: detect-secrets
+        run: |  # pragma: allowlist secret (falso positivo: el nombre del fichero de referencia)
+          pip install uv==0.12.10
+          git ls-files -z | xargs -0 uvx --from detect-secrets==1.5.0 detect-secrets-hook --baseline .secrets.baseline
 
   frontend:
     runs-on: ubuntu-24.04
