@@ -6,3 +6,4 @@
 - [2026-11-29_brief_entrega-02-datos.md](2026-11-29_brief_entrega-02-datos.md): enunciado de la entrega 02 del máster (datos y preparación, Bronze/Silver/Gold). Orientativa.
 - [2026-11-29_brief_entrega-03-machine-learning.md](2026-11-29_brief_entrega-03-machine-learning.md): enunciado de la entrega 03 (baseline, validación, decisión para el MVP). Orientativa.
 - [2026-11-29_brief_entrega-04-frontal-ux.md](2026-11-29_brief_entrega-04-frontal-ux.md): enunciado de la entrega 04 (diseño del frontal y UX); fija el proyecto final el 9 de diciembre. Orientativa.
+- [2026-12-08_brief_mercado-y-problema.md](2026-12-08_brief_mercado-y-problema.md): cifras con fuente sobre mercado (aprendices de chino), dificultad de los tonos y competencia, para la presentación.

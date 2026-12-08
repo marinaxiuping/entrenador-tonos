@@ -1,14 +1,14 @@
-# ¿Quién corrige el tono? Entrenador de tonos del mandarín
+# Entrenador de tonos del mandarín
 
-Trabajo de Fin de Máster (Máster en Data Science & IA, Evolve Academy). Una aplicación para practicar los cuatro tonos del mandarín y un estudio de cómo se evalúa a un juez automático de pronunciación.
+Un corrector personal para los tonos del mandarín: te escucha, te dice qué tono has dicho y te deja oír tu propia voz corregida. Trabajo de Fin de Máster (Máster en Data Science & IA, Evolve Academy).
 
 - **App desplegada:** Space de Hugging Face [Eskarcho/entrenador-tonos](https://huggingface.co/spaces/Eskarcho/entrenador-tonos).
 - **Notebooks:** [01, Tone Perfect](notebooks/01_tone_perfect_pipeline.ipynb) y [02, escalera de dominio](notebooks/02_escalera_dominio.ipynb), con cada paso y cada decisión.
 - **Modelo de Practicar:** [model card](models/MODEL_CARD.md). **Licencia:** MIT para el código; los datos y modelos derivados siguen la licencia de su corpus ([LICENSE](LICENSE)). **Contribuir:** [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Resultado en una frase
+## El problema
 
-Cómo se evalúa a un juez de tonos decide qué juez parece el mejor. Con nativos gana HuBERT (0,966 en habla continua); con errores fabricados cambiando el tono con WORLD gana una CNN sobre el contorno de F0 (detecta el 67,5 % de los cambios frente al 31 %); con errores reales de 46 alumnos (OMPAL), HuBERT vuelve a quedar primero (AUC +0,028 [0,016; 0,040]) y con la misma tasa de falsas alarmas los jueces casi empatan. Entrenar con los errores de los alumnos sube la detección del 53 % al 68 % con un 10 % de falsas alarmas.
+En mandarín el tono cambia la palabra: *mā* es «madre» y *mǎ*, «caballo». Quien aprende chino no oye sus propios errores de tono, y un profesor no puede corregir cada sílaba que practica. Más de 30 millones de personas estudian chino en el mundo ([fuentes](sources/2026-12-08_brief_mercado-y-problema.md)). Un corrector automático solo ayuda si acierta con alumnos: si da por bueno lo que está mal, el alumno practica el error.
 
 ## La aplicación
 
@@ -16,6 +16,10 @@ Cómo se evalúa a un juez de tonos decide qué juez parece el mejor. Con nativo
 - **Jugar:** habitaciones con dos puertas, cada una con un tono, y un cartel con la sílaba que hay que decir. El modelo de Practicar decide qué tono has dicho: el pedido abre la puerta buena; el de la otra abre la trampa y cualquier otro tono no abre ninguna, y en los dos casos pierdes una de tus tres vidas. Llegas tan lejos como puedas y al final ves el resumen.
 - **¿Quién corrige?:** cambias el tono de una sílaba en una frase real de AISHELL-3 y ves qué dicen cinco jueces: CNN por sílaba, CNN + BiGRU, HuBERT, un detector entrenado con errores reales de alumnos y una línea base léxica que no oye el audio.
 - **Resultados:** las cifras del trabajo, leídas de las salidas de los experimentos.
+
+## Por qué fiarse del corrector
+
+Antes de elegir el corrector hay que decidir cómo medirlo, y cada prueba corona a un juez distinto. Con nativos gana HuBERT (0,966 en habla continua); con errores fabricados cambiando el tono con WORLD gana una CNN sobre el contorno de F0 (detecta el 67,5 % de los cambios frente al 31 %); con errores reales de 46 alumnos (OMPAL), HuBERT vuelve a quedar primero (AUC +0,028 [0,016; 0,040]) y con la misma tasa de falsas alarmas los jueces casi empatan. Solo la última prueba mide lo que la app necesita. Con ella, entrenar con los errores de los alumnos sube la detección del 53 % al 68 % con un 10 % de falsas alarmas. Ese detector ya está en «¿Quién corrige?»; Practicar usa todavía la CNN calibrada, y llevarlo allí es el siguiente paso.
 
 ## Estructura
 
@@ -151,6 +155,7 @@ Errores: 400 (formato de audio no soportado o demasiados ficheros), 413 (audio d
 | Informe de cada versión entrenada | `outputs/registro/v<N>/` (versionado) | `metrics.json` de la validación por hablante y matriz de confusión |
 | Logs de inferencia | `TONOS_LOG_FILE` (JSONL, no versionado) | Un evento por predicción; los lee `tonos-monitor` |
 | Informe de monitorización | `TONOS_MONITOR_REPORT` (JSON) | Volumen, distribuciones, latencia y drift frente al baseline |
+| Resultados que muestra la app | `frontend/src/data/resultados.json` (versionado) | Las cifras del trabajo, exportadas por `scripts/36` desde `outputs/` |
 
 ## Ciclo del modelo
 
@@ -173,9 +178,6 @@ Errores: 400 (formato de audio no soportado o demasiados ficheros), 413 (audio d
 La API escribe logs JSON, una línea por evento, en stdout y, si se define `TONOS_LOG_FILE`, también en un fichero JSONL. Cada línea lleva `ts`, `level`, `logger` y `message`, más los campos del evento: `modelo_cargado`, `prediccion` y `sin_voz`. El evento `prediccion` incluye `endpoint`, `model_version`, `latency_ms`, `tone`, `confidence`, `target_tone` y `correct`. No guarda ni el audio ni la IP del cliente.
 
 `tonos-monitor` lee ese fichero y calcula el volumen por día, la distribución de tonos predichos, el histograma de confianza, la latencia p50/p95 y la tasa de aciertos del tono pedido. Con al menos 100 predicciones mide el drift con el PSI frente al baseline de la champion, que son sus predicciones out-of-fold de Tone Perfect, calibradas. Si algún PSI supera 0,25, registra un `alerta_drift` y sale con código 1. La señal útil es la confianza, porque el fallo conocido del modelo es el audio fuera de dominio. La distribución de tonos depende también de lo que elige practicar cada usuario. El umbral y el volumen mínimo están probados en `tests/test_monitoring.py`.
-
-## Despliegue
-| Resultados que muestra la app | `frontend/src/data/resultados.json` (versionado) | Las cifras del trabajo, exportadas por `scripts/36` desde `outputs/` |
 
 ## Despliegue
 

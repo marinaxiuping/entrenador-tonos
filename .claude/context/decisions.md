@@ -67,3 +67,4 @@
 | 2026-11-29 | Kubernetes en `deploy/k8s/` (kustomize; verificado en minikube); CronJob horario del monitor que falla si hay alerta | Una réplica porque el límite de peticiones vive en memoria; PVC RWO suficiente en un nodo |
 | 2026-11-29 | Release: PyPI con trusted publishing en tags `v*`; Docker Hub a mano | La imagen necesita Tone Perfect, que no está en el repo, así que no se puede construir en Actions |
 | 2026-11-29 | `outputs/`: se versionan `.json` y `.png`; no `.log` (incluyen rutas locales), `.parquet`, `.npz` ni `.csv` (75 MB) | Evidencia de cada ejecución sin datos pesados ni rutas personales |
+| 2026-12-08 | Presentación: vender el proyecto como producto/solución, no como investigación. Entrega única: repo en GitHub + exposición | Indicación de la usuaria: no hay memoria ni otros documentos; se evalúa al 100 % la presentación |

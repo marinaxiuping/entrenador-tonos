@@ -20,7 +20,7 @@ Revisados los enunciados del máster (`pdfs/`, copiados a `sources/` como .md): 
 - OMPAL (17.001 sílabas, 46 alumnos): AUC CNN 0,831 · frase 0,830 · HuBERT 0,859 (HuBERT − CNN +0,028 [0,016; 0,040]). Al 10 % de falsa alarma: 0,52 / 0,49 / 0,53; detector entrenado con alumnos 0,68 (gana en las 5 particiones). Juez de Practicar en habla continua: AUC 0,780 (solo cota).
 
 ## Pendiente
-- **Siguiente sesión: preparar la presentación del TFM.** Antes de empezar, preguntar a la usuaria duración, formato (deck en claude.ai o .pptx), si hará demo en directo y ante quién. Ideas previstas en «Avisos» (última línea).
+- **2026-12-08: preparando la presentación (exposición el 2026-12-09).** Enfoque: producto/solución (ver `decisions.md`). Entrega: repo en GitHub + presentación, sin memoria. Vídeo de ~4 min, público de negocio, demo grabada (local o Space). Guion y deck de 10 diapositivas, sin monetización (decisión de la usuaria) (claude.ai, privado) hechos; cifras de mercado en `sources/2026-12-08_brief_mercado-y-problema.md`. Pendiente: nombre y anécdota, cronometrar. Ideas previstas en «Avisos» (última línea).
 - Sin probar: el diseño nuevo con micrófono real en el Space y en Safari/Firefox.
 - Detalle menor, opcional: `scripts/11_analizar_etiquetas_aishell3.py` no está en el README. No renumerar los scripts (huecos 08, 13-14, 17-20 documentados).
 - Rúbrica de madurez MLOps (`~/Downloads/rubrica-madurez.md`): 38/76 = 5,0 al empezar el 2026-11-29; con todas las mejoras quedan sin cumplir PyPI y Docker Hub (hay que publicar con las cuentas de la usuaria: README, «Publicación») y la reproducción completa de los scripts 01-49, no verificada.
