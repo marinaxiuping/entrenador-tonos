@@ -253,6 +253,8 @@ La ejecución verificada está en [deploy/k8s/VERIFICACION.md](deploy/k8s/VERIFI
 
 ## Publicación
 
+Publicado: paquete [`tonos` en PyPI](https://pypi.org/project/tonos/) (`pip install tonos`) e imagen [`marinaxiuping15/tonos-app` en Docker Hub](https://hub.docker.com/r/marinaxiuping15/tonos-app) (`docker run --rm -p 7860:7860 marinaxiuping15/tonos-app:0.2.0`).
+
 - **PyPI.** Al subir un tag `v<versión>` que coincida con `pyproject.toml`, `.github/workflows/release.yml` construye el wheel y lo publica con trusted publishing. Requiere configurar antes el proyecto en PyPI con este repositorio, el workflow `release.yml` y el entorno `pypi`. El paquete trae la API, la receta de entrenamiento y el monitor (`tonos-api`, `tonos-monitor`), pero no los modelos.
 - **Docker Hub.** La imagen se publica a mano, porque necesita las grabaciones de Tone Perfect, que no están en el repositorio: `docker login`, `docker tag tonos-app:0.2.0 <usuario>/tonos-app:0.2.0` y `docker push <usuario>/tonos-app:0.2.0`. La imagen incluye Tone Perfect, así que su publicación tiene que respetar la licencia CC BY-NC 4.0, con atribución y sin uso comercial.
 
