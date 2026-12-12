@@ -71,6 +71,25 @@ La app usa los modelos versionados en `models/`. La demo descarga `chinese-huber
 
 Las fichas de licencia y cita están en [sources/](sources/INDEX.md). Tone Perfect se redistribuye en la app (voz nativa): el despliegue tiene que ser sin uso comercial y con atribución.
 
+## Entrenar y obtener una predicción
+
+Entrenar el modelo de Practicar necesita Tone Perfect en `data/raw/toneperfect/` y sus contornos de F0 (`scripts/01` a `03`). La versión nueva entra en el registro como challenger y solo pasa a champion si mejora. Para probar sin tocar el registro versionado, añade `--registry <copia de models/registry>` a `51` y `52`.
+
+```powershell
+uv run python scripts/50_catalogar_datos.py --check
+uv run python scripts/51_registrar_modelo.py entrenar --seed <n> --description "..."
+uv run python scripts/52_promover_modelo.py
+```
+
+Una predicción, con la API en marcha: primero el perfil de voz con *ma* en los cuatro tonos y después el análisis de una grabación (en PowerShell, `curl.exe`).
+
+```bash
+curl -F files=@ma1.mp3 -F files=@ma2.mp3 -F files=@ma3.mp3 -F files=@ma4.mp3 http://localhost:8000/api/calibrate
+curl -F file=@ma3.mp3 -F reference_hz=<…> -F fmin=<…> -F fmax=<…> -F target_tone=3 http://localhost:8000/api/analyze
+```
+
+Verificado el 2026-12-12 en Windows 11 con una copia del registro: `50 --check` confirmó que los datos coinciden con el catálogo; `51 entrenar --seed 7` registró la v3 en 56 s (accuracy con hablante no visto 0,9875, T = 1,219); `52` no la promovió (mejora de −0,0002, por debajo de 0,002); con las grabaciones `ma1`-`ma4` de FV1, `/api/analyze` devolvió el tono 3 para `ma3` con probabilidad 0,996, y un fichero que no es audio, un 400.
+
 ## Reproducir los experimentos
 
 Cada cifra sale de un script. En orden:
