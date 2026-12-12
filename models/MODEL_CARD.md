@@ -14,7 +14,7 @@ Clasifica el tono (1 a 4) de una sílaba aislada del mandarín grabada por un al
 
 ## Datos de entrenamiento
 
-Tone Perfect (MSU Libraries, CC BY-NC 4.0): 9.839 sílabas aisladas leídas por 6 hablantes nativos (FV1-3, MV1-3), 410 sílabas × 4 tonos con un 25 % por tono. Falta `jiao1_FV3`. El modelo final se entrena con todos los hablantes: 40 épocas, batch 128, lr 0,003, weight decay 0,001 y semilla 0. No usa la duración, porque es un atajo que no se transfiere entre hablantes (`decisions.md`, 2026-11-17).
+Tone Perfect (MSU Libraries, CC BY-NC 4.0): 9.839 sílabas aisladas leídas por 6 hablantes nativos (FV1-3, MV1-3), 410 sílabas × 4 tonos con un 25 % por tono. Falta `jiao1_FV3`. El modelo final se entrena con todos los hablantes: 40 épocas, batch 128, lr 0,003, weight decay 0,001 y semilla 0. No usa la duración, porque es un atajo que no se transfiere entre hablantes (con ella, el 34 % de los T3 de MV1 sale como T4).
 
 ## Métricas
 

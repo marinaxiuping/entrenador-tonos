@@ -31,9 +31,10 @@ jobs:
       - name: Tests y cobertura
         run: .venv/bin/python -m pytest -q --cov
       # Se auditan las versiones de uv.lock (dev incluidas) contra PyPI, quitando el sufijo +cu128
-      # de torch, que PyPI no conoce. Las CVE ignoradas de torch 2.8 están en decisions.md: la
-      # API solo carga sus propios artefactos (weights_only=True) desde rutas de configuración, y
-      # pasar a torch >= 2.10 obligaría a repetir los experimentos.
+      # de torch, que PyPI no conoce. Las CVE ignoradas de torch 2.8 son de funciones que la
+      # app no usa (LSTM, jit, linalg...) o del unpickler weights_only: la API solo carga sus
+      # propios artefactos (weights_only=True) desde rutas de configuración, y pasar a
+      # torch >= 2.10 obligaría a repetir los experimentos.
       - name: Auditoría de dependencias
         run: |
           uv export --frozen --no-hashes --no-emit-project --no-header --no-annotate \
