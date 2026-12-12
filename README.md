@@ -6,6 +6,16 @@ Un corrector personal para los tonos del mandarín: te escucha, te dice qué ton
 - **Notebooks:** [01, Tone Perfect](notebooks/01_tone_perfect_pipeline.ipynb) y [02, escalera de dominio](notebooks/02_escalera_dominio.ipynb), con cada paso y cada decisión.
 - **Modelo de Practicar:** [model card](models/MODEL_CARD.md). **Licencia:** MIT para el código; los datos y modelos derivados siguen la licencia de su corpus ([LICENSE](LICENSE)). **Contribuir:** [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Probar la app
+
+1. Abre el Space [Eskarcho/entrenador-tonos](https://huggingface.co/spaces/Eskarcho/entrenador-tonos) con Chrome o Edge (Safari y Firefox no se han probado).
+2. Si el Space está en pausa por inactividad, pulsa «Restart this Space» y espera a que pase a `Running`.
+3. Acepta el permiso del micrófono cuando el navegador lo pida.
+4. En **Practicar**, calibra primero tu voz: graba *ma* en los cuatro tonos y pulsa «Calcular mi perfil». Después elige una sílaba y grábala.
+5. **¿Quién corrige?** y **Resultados** no usan el micrófono.
+
+Para ejecutarla en local, sigue [Instalación](#instalación).
+
 ## El problema
 
 En mandarín el tono cambia la palabra: *mā* es «madre» y *mǎ*, «caballo». Quien aprende chino no oye sus propios errores de tono, y un profesor no puede corregir cada sílaba que practica. Más de 30 millones de personas estudian chino en el mundo ([fuentes](sources/2026-12-08_brief_mercado-y-problema.md)). Un corrector automático solo ayuda si acierta con alumnos: si da por bueno lo que está mal, el alumno practica el error.
@@ -32,7 +42,6 @@ models/           registro del modelo de Practicar (registry/) y paquete de la d
 tests/            pytest (sin descargas; el test de latencia carga el champion del registro)
 deploy/           Space de Hugging Face (SDK Gradio, ZeroGPU) y manifiestos de Kubernetes (k8s/)
 sources/          fuentes del proyecto: licencias, corpus y referencias (con INDEX.md)
-.claude/context/  contexto de trabajo: estado, decisiones con fecha y motivo
 ```
 
 Los datos no se versionan: de `data/` solo entran el README y el catálogo de hashes ([data/README.md](data/README.md)). De `outputs/` se versionan los informes (`.json`) y las figuras (`.png`) de cada experimento, pero no las predicciones, los arrays ni los logs.

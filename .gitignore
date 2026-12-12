@@ -29,3 +29,10 @@ frontend/.env
 
 # Enunciados en PDF del máster (copiados en sources/ como .md)
 /pdfs/
+
+# Enunciados del máster y referencias de la memoria retirada: solo en local
+/sources/2026-11-21_brief_referencias-memoria.md
+/sources/2026-11-29_brief_entrega-0*.md
+
+# Contexto de trabajo local, fuera de la entrega
+/.claude/context/

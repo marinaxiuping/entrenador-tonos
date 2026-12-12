@@ -18,14 +18,13 @@ uv run pytest --cov          # falla si la cobertura baja del umbral de pyprojec
 cd frontend; npm ci; npm run build; cd ..
 ```
 
-El CI ejecuta además `pip-audit` sobre `uv.lock` y `detect-secrets` sobre los ficheros versionados. Si `detect-secrets` marca un falso positivo, añade `# pragma: allowlist secret` en esa línea. Si `pip-audit` encuentra una vulnerabilidad que no se puede corregir, documenta el motivo en `.claude/context/decisions.md` antes de ignorarla en el workflow.
+El CI ejecuta además `pip-audit` sobre `uv.lock` y `detect-secrets` sobre los ficheros versionados. Si `detect-secrets` marca un falso positivo, añade `# pragma: allowlist secret` en esa línea. Si `pip-audit` encuentra una vulnerabilidad que no se puede corregir, ignórala en el workflow con un comentario que explique el motivo.
 
 ## Experimentos
 
 - Cada experimento es un script numerado en `scripts/` que lee de `data/` y escribe en `outputs/`. No renumeres los existentes: los huecos están documentados.
 - Si cambia un resultado que cita la app o un notebook, regenera `scripts/36_exportar_resultados.py` y el notebook afectado (ver README).
 - Un modelo nuevo para la app se registra con `scripts/51_registrar_modelo.py entrenar` y se promueve con `scripts/52_promover_modelo.py`. No edites ni sustituyas a mano los ficheros de `models/registry/`: la API comprueba sus hashes.
-- Las decisiones técnicas van en `.claude/context/decisions.md`, con fecha y motivo.
 
 ## Datos y secretos
 
